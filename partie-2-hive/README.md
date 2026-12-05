@@ -4,7 +4,7 @@
 
 Expose `raw`, les référentiels et les résultats de Spark en tables externes, puis répond aux requêtes de l'énoncé. Prérequis : la partie 1 a écrit `processed/` et `audit/`.
 
-Fichiers : `01_tables.hql` (13 tables), `02_requetes.hql` (6 analyses), `03_elagage.hql` (filtre contre pas de filtre), `04_analyse.hql` (8 requêtes qui donnent les chiffres de `../analyse.md`), `incidents_hasard.py` (incidents attendus par hasard, bibliothèque standard), `resultats/`.
+Fichiers : `01_tables.hql` (13 tables), `02_requetes.hql` (6 analyses), `03_elagage.hql` (filtre contre pas de filtre), `04_analyse.hql` (8 requêtes qui donnent les chiffres de [`analyse.md`](analyse.md)), `incidents_hasard.py` (incidents attendus par hasard, bibliothèque standard), `resultats/`.
 
 ## Hive
 
@@ -69,3 +69,187 @@ python3 partie-2-hive/incidents_hasard.py /tmp/datalake
 ```
 
 La première commande donne les erreurs par mois et par code, les temps médians et les 95e centiles par application, les taux par équipe et par heure et la répartition des incidents. Compter environ 5 minutes. La seconde calcule le nombre d'incidents attendu si les erreurs tombaient au hasard (359,7 contre 309 observés). Elle lit les CSV du dossier `datalake` avec la bibliothèque standard de Python.
+
+## Captures
+
+Les images 01 à 04 sont des captures du navigateur. Les images 05 à 23 reprennent la sortie réelle des commandes, mise en page automatiquement. Cliquer sur un titre pour ouvrir l'image.
+
+### HDFS et interfaces web
+
+Captures du navigateur sur le conteneur local
+
+<details>
+<summary>HDFS : partitions du brut</summary>
+
+![HDFS : partitions du brut](screenshots/01-hdfs-raw-partitions.png)
+
+</details>
+
+<details>
+<summary>HDFS : les 90 dossiers de processed/events</summary>
+
+![HDFS : les 90 dossiers de processed/events](screenshots/02-hdfs-processed-partitions.png)
+
+</details>
+
+<details>
+<summary>HiveServer2 : requêtes exécutées et leurs durées</summary>
+
+![HiveServer2 : requêtes exécutées et leurs durées](screenshots/03-hiveserver2-accueil.png)
+
+</details>
+
+<details>
+<summary>YARN : jobs MapReduce lancés par Hive</summary>
+
+![YARN : jobs MapReduce lancés par Hive](screenshots/04-yarn-jobs-hive.png)
+
+</details>
+
+### Tables et partitions
+
+<details>
+<summary>Les 13 tables externes</summary>
+
+![Les 13 tables externes](screenshots/05-tables-hive.png)
+
+</details>
+
+<details>
+<summary>Contrôle des volumes</summary>
+
+![Contrôle des volumes](screenshots/06-comptages.png)
+
+</details>
+
+<details>
+<summary>90 partitions Hive pour 90 dossiers HDFS</summary>
+
+![90 partitions Hive pour 90 dossiers HDFS](screenshots/07-partitions-hive-hdfs.png)
+
+</details>
+
+### Requêtes d'analyse
+
+<details>
+<summary>Q1 : volume d'événements par jour</summary>
+
+![Q1 : volume d'événements par jour](screenshots/08-requete-q1.png)
+
+</details>
+
+<details>
+<summary>Q2 : applications les plus en erreur</summary>
+
+![Q2 : applications les plus en erreur](screenshots/09-requete-q2.png)
+
+</details>
+
+<details>
+<summary>Q3 : dépassements de SLA</summary>
+
+![Q3 : dépassements de SLA](screenshots/10-requete-q3.png)
+
+</details>
+
+<details>
+<summary>Q4 : indicateurs par équipe</summary>
+
+![Q4 : indicateurs par équipe](screenshots/11-requete-q4.png)
+
+</details>
+
+<details>
+<summary>Q5 : incidents par application</summary>
+
+![Q5 : incidents par application](screenshots/12-requete-q5.png)
+
+</details>
+
+<details>
+<summary>Q6 : dernier résumé d'exécution</summary>
+
+![Q6 : dernier résumé d'exécution](screenshots/13-requete-q6.png)
+
+</details>
+
+### Élagage de partitions
+
+<details>
+<summary>Partitions lues avec et sans filtre</summary>
+
+![Partitions lues avec et sans filtre](screenshots/14-elagage-partitions-lues.png)
+
+</details>
+
+<details>
+<summary>Durées avec et sans filtre</summary>
+
+![Durées avec et sans filtre](screenshots/14b-elagage-durees.png)
+
+</details>
+
+### Chiffres de analyse.md
+
+<details>
+<summary>A1 : erreurs et SLA par mois</summary>
+
+![A1 : erreurs et SLA par mois](screenshots/15-analyse-a1.png)
+
+</details>
+
+<details>
+<summary>A2 : codes d'erreur</summary>
+
+![A2 : codes d'erreur](screenshots/16-analyse-a2.png)
+
+</details>
+
+<details>
+<summary>A3 : temps de réponse par application</summary>
+
+![A3 : temps de réponse par application](screenshots/17-analyse-a3.png)
+
+</details>
+
+<details>
+<summary>A4 : taux par équipe</summary>
+
+![A4 : taux par équipe](screenshots/18-analyse-a4.png)
+
+</details>
+
+<details>
+<summary>A5 : incidents par heure</summary>
+
+![A5 : incidents par heure](screenshots/19-analyse-a5.png)
+
+</details>
+
+<details>
+<summary>A6 : incidents par mois</summary>
+
+![A6 : incidents par mois](screenshots/20-analyse-a6.png)
+
+</details>
+
+<details>
+<summary>A7 : jours les plus chargés</summary>
+
+![A7 : jours les plus chargés](screenshots/21-analyse-a7.png)
+
+</details>
+
+<details>
+<summary>A8 : incidents par application</summary>
+
+![A8 : incidents par application](screenshots/22-analyse-a8.png)
+
+</details>
+
+<details>
+<summary>Incidents observés et attendus par hasard</summary>
+
+![Incidents observés et attendus par hasard](screenshots/23-incidents-hasard.png)
+
+</details>

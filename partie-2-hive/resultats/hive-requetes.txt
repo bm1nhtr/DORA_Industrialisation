@@ -2,23 +2,408 @@ Connecting to jdbc:hive2://localhost:10000/default;auth=noSasl
 Connected to: Apache Hive (version 4.0.1)
 Driver: Hive JDBC (version 2.3.9)
 Transaction isolation: TRANSACTION_REPEATABLE_READ
-0: jdbc:hive2://localhost:10000/default> INFO  : Compiling command(queryId=hadoop_20261205121511_45c52dfa-02bc-47b8-b801-11c6e2976afe): USE dora
-No rows affected (0.054 seconds)
-0: jdbc:hive2://localhost:10000/default> No rows affected (0.006 seconds)
-0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205121511_5f7c38f8-e95e-41f8-bcff-fd2fa0f6c4bf): SELECT event_date, SUM(events) AS events FROM processed_daily_app_metrics
-GROUP BY event_date ORDER BY event_date LIMIT 3
-GROUP BY event_date ORDER BY event_date LIMIT 3
+0: jdbc:hive2://localhost:10000/default> INFO  : Compiling command(queryId=hadoop_20261205230415_55a04451-8124-4976-8173-908dfc8491a6): USE dora
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=hadoop_20261205230415_55a04451-8124-4976-8173-908dfc8491a6); Time taken: 0.045 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hadoop_20261205230415_55a04451-8124-4976-8173-908dfc8491a6): USE dora
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=hadoop_20261205230415_55a04451-8124-4976-8173-908dfc8491a6); Time taken: 0.008 seconds
+No rows affected (0.125 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> No rows affected (0.006 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205230415_2d148b7c-f3b2-4314-bfb2-5032fa9be7f0): SELECT event_date, SUM(events) AS events FROM processed_daily_app_metrics
+GROUP BY event_date ORDER BY event_date
+INFO  : No Stats for dora@processed_daily_app_metrics, Columns: events
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:event_date, type:date, comment:null), FieldSchema(name:events, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hadoop_20261205230415_2d148b7c-f3b2-4314-bfb2-5032fa9be7f0); Time taken: 0.456 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hadoop_20261205230415_2d148b7c-f3b2-4314-bfb2-5032fa9be7f0): SELECT event_date, SUM(events) AS events FROM processed_daily_app_metrics
+GROUP BY event_date ORDER BY event_date
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = hadoop_20261205230415_2d148b7c-f3b2-4314-bfb2-5032fa9be7f0
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:90
+INFO  : Submitting tokens for job: job_1796471214907_0068
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0068/
+INFO  : Starting Job = job_1796471214907_0068, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0068/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0068
+INFO  : Hadoop job information for Stage-1: number of mappers: 90; number of reducers: 1
+INFO  : 2026-12-05 23:04:23,749 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:04:28,899 Stage-1 map = 2%,  reduce = 0%, Cumulative CPU 3.89 sec
+INFO  : 2026-12-05 23:04:32,976 Stage-1 map = 4%,  reduce = 0%, Cumulative CPU 7.73 sec
+INFO  : 2026-12-05 23:04:35,013 Stage-1 map = 6%,  reduce = 0%, Cumulative CPU 9.59 sec
+INFO  : 2026-12-05 23:04:36,028 Stage-1 map = 7%,  reduce = 0%, Cumulative CPU 11.32 sec
+INFO  : 2026-12-05 23:04:38,077 Stage-1 map = 8%,  reduce = 0%, Cumulative CPU 13.09 sec
+INFO  : 2026-12-05 23:04:39,097 Stage-1 map = 9%,  reduce = 0%, Cumulative CPU 14.82 sec
+INFO  : 2026-12-05 23:04:41,127 Stage-1 map = 10%,  reduce = 0%, Cumulative CPU 16.58 sec
+INFO  : 2026-12-05 23:04:42,154 Stage-1 map = 11%,  reduce = 0%, Cumulative CPU 18.19 sec
+INFO  : 2026-12-05 23:04:44,182 Stage-1 map = 12%,  reduce = 0%, Cumulative CPU 20.0 sec
+INFO  : 2026-12-05 23:04:45,197 Stage-1 map = 13%,  reduce = 0%, Cumulative CPU 21.69 sec
+INFO  : 2026-12-05 23:04:47,228 Stage-1 map = 14%,  reduce = 0%, Cumulative CPU 23.55 sec
+INFO  : 2026-12-05 23:04:48,242 Stage-1 map = 16%,  reduce = 0%, Cumulative CPU 25.23 sec
+INFO  : 2026-12-05 23:04:50,273 Stage-1 map = 17%,  reduce = 0%, Cumulative CPU 27.08 sec
+INFO  : 2026-12-05 23:04:51,284 Stage-1 map = 18%,  reduce = 0%, Cumulative CPU 28.76 sec
+INFO  : 2026-12-05 23:04:53,327 Stage-1 map = 19%,  reduce = 0%, Cumulative CPU 30.69 sec
+INFO  : 2026-12-05 23:04:54,341 Stage-1 map = 20%,  reduce = 0%, Cumulative CPU 32.42 sec
+INFO  : 2026-12-05 23:04:56,372 Stage-1 map = 21%,  reduce = 0%, Cumulative CPU 34.19 sec
+INFO  : 2026-12-05 23:04:57,388 Stage-1 map = 22%,  reduce = 0%, Cumulative CPU 36.11 sec
+INFO  : 2026-12-05 23:04:59,416 Stage-1 map = 23%,  reduce = 0%, Cumulative CPU 37.98 sec
+INFO  : 2026-12-05 23:05:00,430 Stage-1 map = 24%,  reduce = 0%, Cumulative CPU 39.74 sec
+INFO  : 2026-12-05 23:05:02,462 Stage-1 map = 26%,  reduce = 0%, Cumulative CPU 41.54 sec
+INFO  : 2026-12-05 23:05:03,478 Stage-1 map = 27%,  reduce = 0%, Cumulative CPU 43.55 sec
+INFO  : 2026-12-05 23:05:05,508 Stage-1 map = 28%,  reduce = 0%, Cumulative CPU 45.5 sec
+INFO  : 2026-12-05 23:05:06,534 Stage-1 map = 29%,  reduce = 0%, Cumulative CPU 47.22 sec
+INFO  : 2026-12-05 23:05:08,563 Stage-1 map = 30%,  reduce = 0%, Cumulative CPU 49.06 sec
+INFO  : 2026-12-05 23:05:09,578 Stage-1 map = 31%,  reduce = 0%, Cumulative CPU 50.76 sec
+INFO  : 2026-12-05 23:05:11,607 Stage-1 map = 32%,  reduce = 0%, Cumulative CPU 52.58 sec
+INFO  : 2026-12-05 23:05:12,621 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 54.25 sec
+INFO  : 2026-12-05 23:05:14,651 Stage-1 map = 34%,  reduce = 0%, Cumulative CPU 56.1 sec
+INFO  : 2026-12-05 23:05:15,668 Stage-1 map = 36%,  reduce = 0%, Cumulative CPU 57.76 sec
+INFO  : 2026-12-05 23:05:17,708 Stage-1 map = 37%,  reduce = 0%, Cumulative CPU 59.68 sec
+INFO  : 2026-12-05 23:05:18,722 Stage-1 map = 38%,  reduce = 0%, Cumulative CPU 61.32 sec
+INFO  : 2026-12-05 23:05:20,756 Stage-1 map = 39%,  reduce = 0%, Cumulative CPU 63.15 sec
+INFO  : 2026-12-05 23:05:21,769 Stage-1 map = 40%,  reduce = 0%, Cumulative CPU 64.82 sec
+INFO  : 2026-12-05 23:05:23,800 Stage-1 map = 41%,  reduce = 0%, Cumulative CPU 66.69 sec
+INFO  : 2026-12-05 23:05:24,814 Stage-1 map = 42%,  reduce = 0%, Cumulative CPU 68.39 sec
+INFO  : 2026-12-05 23:05:26,842 Stage-1 map = 43%,  reduce = 0%, Cumulative CPU 70.16 sec
+INFO  : 2026-12-05 23:05:27,865 Stage-1 map = 44%,  reduce = 0%, Cumulative CPU 71.8 sec
+INFO  : 2026-12-05 23:05:29,895 Stage-1 map = 46%,  reduce = 0%, Cumulative CPU 73.7 sec
+INFO  : 2026-12-05 23:05:30,909 Stage-1 map = 47%,  reduce = 0%, Cumulative CPU 75.37 sec
+INFO  : 2026-12-05 23:05:32,956 Stage-1 map = 48%,  reduce = 0%, Cumulative CPU 77.17 sec
+INFO  : 2026-12-05 23:05:33,976 Stage-1 map = 49%,  reduce = 0%, Cumulative CPU 78.94 sec
+INFO  : 2026-12-05 23:05:36,005 Stage-1 map = 50%,  reduce = 0%, Cumulative CPU 80.82 sec
+INFO  : 2026-12-05 23:05:37,019 Stage-1 map = 51%,  reduce = 0%, Cumulative CPU 82.54 sec
+INFO  : 2026-12-05 23:05:39,049 Stage-1 map = 53%,  reduce = 0%, Cumulative CPU 86.01 sec
+INFO  : 2026-12-05 23:05:42,102 Stage-1 map = 54%,  reduce = 0%, Cumulative CPU 87.65 sec
+INFO  : 2026-12-05 23:05:45,174 Stage-1 map = 56%,  reduce = 0%, Cumulative CPU 89.28 sec
+INFO  : 2026-12-05 23:05:48,219 Stage-1 map = 57%,  reduce = 0%, Cumulative CPU 90.91 sec
+INFO  : 2026-12-05 23:05:51,265 Stage-1 map = 58%,  reduce = 0%, Cumulative CPU 92.58 sec
+INFO  : 2026-12-05 23:05:52,283 Stage-1 map = 58%,  reduce = 19%, Cumulative CPU 92.83 sec
+INFO  : 2026-12-05 23:05:54,325 Stage-1 map = 59%,  reduce = 19%, Cumulative CPU 94.54 sec
+INFO  : 2026-12-05 23:05:57,375 Stage-1 map = 60%,  reduce = 19%, Cumulative CPU 96.16 sec
+INFO  : 2026-12-05 23:05:58,389 Stage-1 map = 60%,  reduce = 20%, Cumulative CPU 96.23 sec
+INFO  : 2026-12-05 23:06:00,416 Stage-1 map = 61%,  reduce = 20%, Cumulative CPU 97.89 sec
+INFO  : 2026-12-05 23:06:03,458 Stage-1 map = 62%,  reduce = 20%, Cumulative CPU 99.59 sec
+INFO  : 2026-12-05 23:06:04,473 Stage-1 map = 62%,  reduce = 21%, Cumulative CPU 99.63 sec
+INFO  : 2026-12-05 23:06:06,514 Stage-1 map = 63%,  reduce = 21%, Cumulative CPU 101.33 sec
+INFO  : 2026-12-05 23:06:09,557 Stage-1 map = 64%,  reduce = 21%, Cumulative CPU 103.01 sec
+INFO  : 2026-12-05 23:06:12,606 Stage-1 map = 66%,  reduce = 21%, Cumulative CPU 104.69 sec
+INFO  : 2026-12-05 23:06:15,649 Stage-1 map = 67%,  reduce = 21%, Cumulative CPU 106.29 sec
+INFO  : 2026-12-05 23:06:16,678 Stage-1 map = 67%,  reduce = 22%, Cumulative CPU 106.33 sec
+INFO  : 2026-12-05 23:06:18,707 Stage-1 map = 68%,  reduce = 22%, Cumulative CPU 107.98 sec
+INFO  : 2026-12-05 23:06:21,749 Stage-1 map = 69%,  reduce = 22%, Cumulative CPU 109.66 sec
+INFO  : 2026-12-05 23:06:22,764 Stage-1 map = 69%,  reduce = 23%, Cumulative CPU 109.68 sec
+INFO  : 2026-12-05 23:06:24,796 Stage-1 map = 70%,  reduce = 23%, Cumulative CPU 111.34 sec
+INFO  : 2026-12-05 23:06:27,845 Stage-1 map = 71%,  reduce = 23%, Cumulative CPU 112.97 sec
+INFO  : 2026-12-05 23:06:30,918 Stage-1 map = 72%,  reduce = 23%, Cumulative CPU 114.66 sec
+INFO  : 2026-12-05 23:06:33,968 Stage-1 map = 73%,  reduce = 23%, Cumulative CPU 116.33 sec
+INFO  : 2026-12-05 23:06:34,981 Stage-1 map = 73%,  reduce = 24%, Cumulative CPU 116.36 sec
+INFO  : 2026-12-05 23:06:37,012 Stage-1 map = 74%,  reduce = 24%, Cumulative CPU 118.02 sec
+INFO  : 2026-12-05 23:06:40,069 Stage-1 map = 76%,  reduce = 25%, Cumulative CPU 119.68 sec
+INFO  : 2026-12-05 23:06:43,109 Stage-1 map = 77%,  reduce = 25%, Cumulative CPU 121.34 sec
+INFO  : 2026-12-05 23:06:46,172 Stage-1 map = 78%,  reduce = 26%, Cumulative CPU 123.05 sec
+INFO  : 2026-12-05 23:06:48,197 Stage-1 map = 79%,  reduce = 26%, Cumulative CPU 124.69 sec
+INFO  : 2026-12-05 23:06:51,236 Stage-1 map = 80%,  reduce = 26%, Cumulative CPU 126.34 sec
+INFO  : 2026-12-05 23:06:54,282 Stage-1 map = 81%,  reduce = 26%, Cumulative CPU 127.99 sec
+INFO  : 2026-12-05 23:06:57,346 Stage-1 map = 82%,  reduce = 26%, Cumulative CPU 129.63 sec
+INFO  : 2026-12-05 23:06:58,362 Stage-1 map = 82%,  reduce = 27%, Cumulative CPU 129.67 sec
+INFO  : 2026-12-05 23:07:00,401 Stage-1 map = 83%,  reduce = 27%, Cumulative CPU 131.25 sec
+INFO  : 2026-12-05 23:07:03,444 Stage-1 map = 84%,  reduce = 27%, Cumulative CPU 132.89 sec
+INFO  : 2026-12-05 23:07:04,461 Stage-1 map = 84%,  reduce = 28%, Cumulative CPU 132.91 sec
+INFO  : 2026-12-05 23:07:06,491 Stage-1 map = 86%,  reduce = 28%, Cumulative CPU 134.6 sec
+INFO  : 2026-12-05 23:07:09,549 Stage-1 map = 87%,  reduce = 28%, Cumulative CPU 136.25 sec
+INFO  : 2026-12-05 23:07:10,563 Stage-1 map = 87%,  reduce = 29%, Cumulative CPU 136.29 sec
+INFO  : 2026-12-05 23:07:12,590 Stage-1 map = 88%,  reduce = 29%, Cumulative CPU 137.92 sec
+INFO  : 2026-12-05 23:07:15,629 Stage-1 map = 89%,  reduce = 29%, Cumulative CPU 139.63 sec
+INFO  : 2026-12-05 23:07:18,694 Stage-1 map = 90%,  reduce = 29%, Cumulative CPU 141.32 sec
+INFO  : 2026-12-05 23:07:21,740 Stage-1 map = 91%,  reduce = 29%, Cumulative CPU 143.02 sec
+INFO  : 2026-12-05 23:07:22,755 Stage-1 map = 91%,  reduce = 30%, Cumulative CPU 143.05 sec
+INFO  : 2026-12-05 23:07:24,781 Stage-1 map = 92%,  reduce = 30%, Cumulative CPU 144.77 sec
+INFO  : 2026-12-05 23:07:27,829 Stage-1 map = 93%,  reduce = 30%, Cumulative CPU 146.51 sec
+INFO  : 2026-12-05 23:07:28,843 Stage-1 map = 93%,  reduce = 31%, Cumulative CPU 146.55 sec
+INFO  : 2026-12-05 23:07:30,892 Stage-1 map = 94%,  reduce = 31%, Cumulative CPU 148.23 sec
+INFO  : 2026-12-05 23:07:33,935 Stage-1 map = 96%,  reduce = 31%, Cumulative CPU 149.83 sec
+INFO  : 2026-12-05 23:07:36,980 Stage-1 map = 97%,  reduce = 31%, Cumulative CPU 151.59 sec
+INFO  : 2026-12-05 23:07:40,023 Stage-1 map = 98%,  reduce = 31%, Cumulative CPU 153.4 sec
+INFO  : 2026-12-05 23:07:41,041 Stage-1 map = 98%,  reduce = 32%, Cumulative CPU 153.43 sec
+INFO  : 2026-12-05 23:07:43,076 Stage-1 map = 99%,  reduce = 32%, Cumulative CPU 155.16 sec
+INFO  : 2026-12-05 23:07:46,124 Stage-1 map = 100%,  reduce = 32%, Cumulative CPU 156.86 sec
+INFO  : 2026-12-05 23:07:47,143 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 156.89 sec
+INFO  : 2026-12-05 23:07:48,157 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 158.06 sec
+INFO  : MapReduce Total cumulative CPU time: 2 minutes 38 seconds 60 msec
+INFO  : Ended Job = job_1796471214907_0068
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1796471214907_0069
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0069/
+INFO  : Starting Job = job_1796471214907_0069, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0069/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0069
+INFO  : Hadoop job information for Stage-2: number of mappers: 1; number of reducers: 1
+INFO  : 2026-12-05 23:08:00,498 Stage-2 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:08:04,601 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 1.12 sec
+INFO  : 2026-12-05 23:08:09,700 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 2.37 sec
+INFO  : MapReduce Total cumulative CPU time: 2 seconds 370 msec
+INFO  : Ended Job = job_1796471214907_0069
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 90  Reduce: 1   Cumulative CPU: 158.06 sec   HDFS Read: 3733862 HDFS Write: 2166 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 2.37 sec   HDFS Read: 11194 HDFS Write: 2697 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 2 minutes 40 seconds 430 msec
+INFO  : Completed executing command(queryId=hadoop_20261205230415_2d148b7c-f3b2-4314-bfb2-5032fa9be7f0); Time taken: 234.356 seconds
 +-------------+---------+
 | event_date  | events  |
 +-------------+---------+
 | 2025-12-01  | 10000   |
 | 2025-12-02  | 10000   |
 | 2025-12-03  | 10000   |
+| 2025-12-04  | 10000   |
+| 2025-12-05  | 10000   |
+| 2025-12-06  | 10000   |
+| 2025-12-07  | 10000   |
+| 2025-12-08  | 10000   |
+| 2025-12-09  | 10000   |
+| 2025-12-10  | 10000   |
+| 2025-12-11  | 10000   |
+| 2025-12-12  | 10000   |
+| 2025-12-13  | 10000   |
+| 2025-12-14  | 10000   |
+| 2025-12-15  | 10000   |
+| 2025-12-16  | 10000   |
+| 2025-12-17  | 10000   |
+| 2025-12-18  | 10000   |
+| 2025-12-19  | 10000   |
+| 2025-12-20  | 10000   |
+| 2025-12-21  | 10000   |
+| 2025-12-22  | 10000   |
+| 2025-12-23  | 10000   |
+| 2025-12-24  | 10000   |
+| 2025-12-25  | 10000   |
+| 2025-12-26  | 10000   |
+| 2025-12-27  | 10000   |
+| 2025-12-28  | 10000   |
+| 2025-12-29  | 10000   |
+| 2025-12-30  | 10000   |
+| 2025-12-31  | 10000   |
+| 2026-01-01  | 10000   |
+| 2026-01-02  | 10000   |
+| 2026-01-03  | 10000   |
+| 2026-01-04  | 10000   |
+| 2026-01-05  | 10000   |
+| 2026-01-06  | 10000   |
+| 2026-01-07  | 10000   |
+| 2026-01-08  | 10000   |
+| 2026-01-09  | 10000   |
+| 2026-01-10  | 10000   |
+| 2026-01-11  | 10000   |
+| 2026-01-12  | 10000   |
+| 2026-01-13  | 10000   |
+| 2026-01-14  | 10000   |
+| 2026-01-15  | 10000   |
+| 2026-01-16  | 10000   |
+| 2026-01-17  | 10000   |
+| 2026-01-18  | 10000   |
+| 2026-01-19  | 10000   |
+| 2026-01-20  | 10000   |
+| 2026-01-21  | 10000   |
+| 2026-01-22  | 10000   |
+| 2026-01-23  | 10000   |
+| 2026-01-24  | 10000   |
+| 2026-01-25  | 10000   |
+| 2026-01-26  | 10000   |
+| 2026-01-27  | 10000   |
+| 2026-01-28  | 10000   |
+| 2026-01-29  | 10000   |
+| 2026-01-30  | 10000   |
+| 2026-01-31  | 10000   |
+| 2026-02-01  | 10000   |
+| 2026-02-02  | 10000   |
+| 2026-02-03  | 10000   |
+| 2026-02-04  | 10000   |
+| 2026-02-05  | 10000   |
+| 2026-02-06  | 10000   |
+| 2026-02-07  | 10000   |
+| 2026-02-08  | 10000   |
+| 2026-02-09  | 10000   |
+| 2026-02-10  | 10000   |
+| 2026-02-11  | 10000   |
+| 2026-02-12  | 10000   |
+| 2026-02-13  | 10000   |
+| 2026-02-14  | 10000   |
+| 2026-02-15  | 10000   |
+| 2026-02-16  | 10000   |
+| 2026-02-17  | 10000   |
+| 2026-02-18  | 10000   |
+| 2026-02-19  | 10000   |
+| 2026-02-20  | 10000   |
+| 2026-02-21  | 10000   |
+| 2026-02-22  | 10000   |
+| 2026-02-23  | 10000   |
+| 2026-02-24  | 10000   |
+| 2026-02-25  | 10000   |
+| 2026-02-26  | 10000   |
+| 2026-02-27  | 10000   |
+| 2026-02-28  | 10000   |
 +-------------+---------+
-3 rows selected (239.084 seconds)
-0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205121910_d3928213-7141-4e9e-8b5e-1b34ec99c908): SELECT app_id, SUM(errors) AS errors, SUM(events) AS events, ROUND(SUM(errors)/SUM(events), 4) AS error_rate
+90 rows selected (234.925 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205230810_77517abb-9df6-405d-b20b-604ce803166c): SELECT app_id, SUM(errors) AS errors, SUM(events) AS events, ROUND(SUM(errors)/SUM(events), 4) AS error_rate
 FROM processed_daily_app_metrics GROUP BY app_id ORDER BY errors DESC LIMIT 5
+INFO  : No Stats for dora@processed_daily_app_metrics, Columns: app_id, events, errors
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:app_id, type:string, comment:null), FieldSchema(name:errors, type:bigint, comment:null), FieldSchema(name:events, type:bigint, comment:null), FieldSchema(name:error_rate, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hadoop_20261205230810_77517abb-9df6-405d-b20b-604ce803166c); Time taken: 0.224 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hadoop_20261205230810_77517abb-9df6-405d-b20b-604ce803166c): SELECT app_id, SUM(errors) AS errors, SUM(events) AS events, ROUND(SUM(errors)/SUM(events), 4) AS error_rate
 FROM processed_daily_app_metrics GROUP BY app_id ORDER BY errors DESC LIMIT 5
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = hadoop_20261205230810_77517abb-9df6-405d-b20b-604ce803166c
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:90
+INFO  : Submitting tokens for job: job_1796471214907_0070
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0070/
+INFO  : Starting Job = job_1796471214907_0070, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0070/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0070
+INFO  : Hadoop job information for Stage-1: number of mappers: 90; number of reducers: 1
+INFO  : 2026-12-05 23:08:20,415 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:08:25,536 Stage-1 map = 2%,  reduce = 0%, Cumulative CPU 3.62 sec
+INFO  : 2026-12-05 23:08:28,615 Stage-1 map = 4%,  reduce = 0%, Cumulative CPU 7.42 sec
+INFO  : 2026-12-05 23:08:31,675 Stage-1 map = 7%,  reduce = 0%, Cumulative CPU 11.04 sec
+INFO  : 2026-12-05 23:08:34,728 Stage-1 map = 9%,  reduce = 0%, Cumulative CPU 14.86 sec
+INFO  : 2026-12-05 23:08:37,799 Stage-1 map = 11%,  reduce = 0%, Cumulative CPU 18.34 sec
+INFO  : 2026-12-05 23:08:40,859 Stage-1 map = 13%,  reduce = 0%, Cumulative CPU 21.97 sec
+INFO  : 2026-12-05 23:08:43,911 Stage-1 map = 16%,  reduce = 0%, Cumulative CPU 25.52 sec
+INFO  : 2026-12-05 23:08:46,964 Stage-1 map = 18%,  reduce = 0%, Cumulative CPU 29.04 sec
+INFO  : 2026-12-05 23:08:50,032 Stage-1 map = 20%,  reduce = 0%, Cumulative CPU 32.54 sec
+INFO  : 2026-12-05 23:08:53,084 Stage-1 map = 22%,  reduce = 0%, Cumulative CPU 36.21 sec
+INFO  : 2026-12-05 23:08:56,134 Stage-1 map = 24%,  reduce = 0%, Cumulative CPU 39.83 sec
+INFO  : 2026-12-05 23:08:59,182 Stage-1 map = 27%,  reduce = 0%, Cumulative CPU 43.42 sec
+INFO  : 2026-12-05 23:09:02,253 Stage-1 map = 29%,  reduce = 0%, Cumulative CPU 46.94 sec
+INFO  : 2026-12-05 23:09:05,312 Stage-1 map = 31%,  reduce = 0%, Cumulative CPU 50.5 sec
+INFO  : 2026-12-05 23:09:08,361 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 54.44 sec
+INFO  : 2026-12-05 23:09:11,429 Stage-1 map = 36%,  reduce = 0%, Cumulative CPU 58.35 sec
+INFO  : 2026-12-05 23:09:15,521 Stage-1 map = 38%,  reduce = 0%, Cumulative CPU 62.17 sec
+INFO  : 2026-12-05 23:09:19,593 Stage-1 map = 40%,  reduce = 0%, Cumulative CPU 66.0 sec
+INFO  : 2026-12-05 23:09:22,649 Stage-1 map = 42%,  reduce = 0%, Cumulative CPU 69.75 sec
+INFO  : 2026-12-05 23:09:25,713 Stage-1 map = 44%,  reduce = 0%, Cumulative CPU 73.65 sec
+INFO  : 2026-12-05 23:09:29,783 Stage-1 map = 47%,  reduce = 0%, Cumulative CPU 77.35 sec
+INFO  : 2026-12-05 23:09:32,827 Stage-1 map = 49%,  reduce = 0%, Cumulative CPU 81.29 sec
+INFO  : 2026-12-05 23:09:35,896 Stage-1 map = 51%,  reduce = 0%, Cumulative CPU 84.85 sec
+INFO  : 2026-12-05 23:09:38,952 Stage-1 map = 52%,  reduce = 0%, Cumulative CPU 86.75 sec
+INFO  : 2026-12-05 23:09:39,978 Stage-1 map = 53%,  reduce = 0%, Cumulative CPU 88.73 sec
+INFO  : 2026-12-05 23:09:43,030 Stage-1 map = 54%,  reduce = 0%, Cumulative CPU 90.46 sec
+INFO  : 2026-12-05 23:09:46,079 Stage-1 map = 56%,  reduce = 0%, Cumulative CPU 92.41 sec
+INFO  : 2026-12-05 23:09:49,127 Stage-1 map = 57%,  reduce = 0%, Cumulative CPU 94.09 sec
+INFO  : 2026-12-05 23:09:52,201 Stage-1 map = 58%,  reduce = 0%, Cumulative CPU 95.77 sec
+INFO  : 2026-12-05 23:09:54,230 Stage-1 map = 58%,  reduce = 19%, Cumulative CPU 96.01 sec
+INFO  : 2026-12-05 23:09:55,251 Stage-1 map = 59%,  reduce = 19%, Cumulative CPU 97.7 sec
+INFO  : 2026-12-05 23:09:58,300 Stage-1 map = 60%,  reduce = 19%, Cumulative CPU 99.41 sec
+INFO  : 2026-12-05 23:10:00,328 Stage-1 map = 60%,  reduce = 20%, Cumulative CPU 99.49 sec
+INFO  : 2026-12-05 23:10:01,342 Stage-1 map = 61%,  reduce = 20%, Cumulative CPU 101.16 sec
+INFO  : 2026-12-05 23:10:04,396 Stage-1 map = 62%,  reduce = 20%, Cumulative CPU 102.79 sec
+INFO  : 2026-12-05 23:10:06,424 Stage-1 map = 62%,  reduce = 21%, Cumulative CPU 102.82 sec
+INFO  : 2026-12-05 23:10:07,440 Stage-1 map = 63%,  reduce = 21%, Cumulative CPU 104.53 sec
+INFO  : 2026-12-05 23:10:10,482 Stage-1 map = 64%,  reduce = 21%, Cumulative CPU 106.23 sec
+INFO  : 2026-12-05 23:10:13,525 Stage-1 map = 66%,  reduce = 21%, Cumulative CPU 107.98 sec
+INFO  : 2026-12-05 23:10:16,596 Stage-1 map = 67%,  reduce = 21%, Cumulative CPU 109.73 sec
+INFO  : 2026-12-05 23:10:18,624 Stage-1 map = 67%,  reduce = 22%, Cumulative CPU 109.77 sec
+INFO  : 2026-12-05 23:10:19,640 Stage-1 map = 68%,  reduce = 22%, Cumulative CPU 111.58 sec
+INFO  : 2026-12-05 23:10:22,691 Stage-1 map = 69%,  reduce = 22%, Cumulative CPU 113.39 sec
+INFO  : 2026-12-05 23:10:24,724 Stage-1 map = 70%,  reduce = 23%, Cumulative CPU 115.18 sec
+INFO  : 2026-12-05 23:10:27,783 Stage-1 map = 71%,  reduce = 23%, Cumulative CPU 116.91 sec
+INFO  : 2026-12-05 23:10:29,812 Stage-1 map = 71%,  reduce = 24%, Cumulative CPU 116.94 sec
+INFO  : 2026-12-05 23:10:30,830 Stage-1 map = 72%,  reduce = 24%, Cumulative CPU 118.64 sec
+INFO  : 2026-12-05 23:10:33,876 Stage-1 map = 73%,  reduce = 24%, Cumulative CPU 120.31 sec
+INFO  : 2026-12-05 23:10:36,917 Stage-1 map = 74%,  reduce = 24%, Cumulative CPU 122.07 sec
+INFO  : 2026-12-05 23:10:39,969 Stage-1 map = 76%,  reduce = 24%, Cumulative CPU 123.71 sec
+INFO  : 2026-12-05 23:10:41,998 Stage-1 map = 76%,  reduce = 25%, Cumulative CPU 123.74 sec
+INFO  : 2026-12-05 23:10:43,012 Stage-1 map = 77%,  reduce = 25%, Cumulative CPU 125.44 sec
+INFO  : 2026-12-05 23:10:46,063 Stage-1 map = 78%,  reduce = 25%, Cumulative CPU 127.27 sec
+INFO  : 2026-12-05 23:10:48,105 Stage-1 map = 78%,  reduce = 26%, Cumulative CPU 127.31 sec
+INFO  : 2026-12-05 23:10:49,169 Stage-1 map = 79%,  reduce = 26%, Cumulative CPU 129.03 sec
+INFO  : 2026-12-05 23:10:52,209 Stage-1 map = 80%,  reduce = 26%, Cumulative CPU 130.78 sec
+INFO  : 2026-12-05 23:10:54,237 Stage-1 map = 80%,  reduce = 27%, Cumulative CPU 130.81 sec
+INFO  : 2026-12-05 23:10:55,261 Stage-1 map = 81%,  reduce = 27%, Cumulative CPU 132.49 sec
+INFO  : 2026-12-05 23:10:58,310 Stage-1 map = 82%,  reduce = 27%, Cumulative CPU 134.21 sec
+INFO  : 2026-12-05 23:11:01,367 Stage-1 map = 83%,  reduce = 27%, Cumulative CPU 135.91 sec
+INFO  : 2026-12-05 23:11:04,419 Stage-1 map = 84%,  reduce = 27%, Cumulative CPU 137.64 sec
+INFO  : 2026-12-05 23:11:06,453 Stage-1 map = 84%,  reduce = 28%, Cumulative CPU 137.68 sec
+INFO  : 2026-12-05 23:11:07,468 Stage-1 map = 86%,  reduce = 28%, Cumulative CPU 139.4 sec
+INFO  : 2026-12-05 23:11:10,525 Stage-1 map = 87%,  reduce = 28%, Cumulative CPU 141.02 sec
+INFO  : 2026-12-05 23:11:12,580 Stage-1 map = 87%,  reduce = 29%, Cumulative CPU 141.06 sec
+INFO  : 2026-12-05 23:11:13,593 Stage-1 map = 88%,  reduce = 29%, Cumulative CPU 142.76 sec
+INFO  : 2026-12-05 23:11:16,635 Stage-1 map = 89%,  reduce = 29%, Cumulative CPU 144.42 sec
+INFO  : 2026-12-05 23:11:18,668 Stage-1 map = 89%,  reduce = 30%, Cumulative CPU 144.45 sec
+INFO  : 2026-12-05 23:11:19,684 Stage-1 map = 90%,  reduce = 30%, Cumulative CPU 146.28 sec
+INFO  : 2026-12-05 23:11:22,725 Stage-1 map = 91%,  reduce = 30%, Cumulative CPU 147.97 sec
+INFO  : 2026-12-05 23:11:24,776 Stage-1 map = 92%,  reduce = 30%, Cumulative CPU 149.69 sec
+INFO  : 2026-12-05 23:11:27,823 Stage-1 map = 93%,  reduce = 30%, Cumulative CPU 151.29 sec
+INFO  : 2026-12-05 23:11:29,851 Stage-1 map = 93%,  reduce = 31%, Cumulative CPU 151.34 sec
+INFO  : 2026-12-05 23:11:30,868 Stage-1 map = 94%,  reduce = 31%, Cumulative CPU 153.0 sec
+INFO  : 2026-12-05 23:11:33,920 Stage-1 map = 96%,  reduce = 31%, Cumulative CPU 154.66 sec
+INFO  : 2026-12-05 23:11:35,962 Stage-1 map = 96%,  reduce = 32%, Cumulative CPU 154.7 sec
+INFO  : 2026-12-05 23:11:36,979 Stage-1 map = 97%,  reduce = 32%, Cumulative CPU 156.43 sec
+INFO  : 2026-12-05 23:11:40,026 Stage-1 map = 98%,  reduce = 32%, Cumulative CPU 158.13 sec
+INFO  : 2026-12-05 23:11:42,054 Stage-1 map = 98%,  reduce = 33%, Cumulative CPU 158.15 sec
+INFO  : 2026-12-05 23:11:43,075 Stage-1 map = 99%,  reduce = 33%, Cumulative CPU 159.83 sec
+INFO  : 2026-12-05 23:11:46,119 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 161.49 sec
+INFO  : 2026-12-05 23:11:48,172 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 164.06 sec
+INFO  : MapReduce Total cumulative CPU time: 2 minutes 44 seconds 60 msec
+INFO  : Ended Job = job_1796471214907_0070
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1796471214907_0071
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0071/
+INFO  : Starting Job = job_1796471214907_0071, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0071/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0071
+INFO  : Hadoop job information for Stage-2: number of mappers: 1; number of reducers: 1
+INFO  : 2026-12-05 23:12:00,384 Stage-2 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:12:04,481 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 1.12 sec
+INFO  : 2026-12-05 23:12:09,583 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 2.35 sec
+INFO  : MapReduce Total cumulative CPU time: 2 seconds 350 msec
+INFO  : Ended Job = job_1796471214907_0071
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 90  Reduce: 1   Cumulative CPU: 164.06 sec   HDFS Read: 3792312 HDFS Write: 646 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 2.35 sec   HDFS Read: 10569 HDFS Write: 305 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 2 minutes 46 seconds 410 msec
+INFO  : Completed executing command(queryId=hadoop_20261205230810_77517abb-9df6-405d-b20b-604ce803166c); Time taken: 239.544 seconds
 +------------------+---------+---------+-------------+
 |      app_id      | errors  | events  | error_rate  |
 +------------------+---------+---------+-------------+
@@ -28,10 +413,153 @@ FROM processed_daily_app_metrics GROUP BY app_id ORDER BY errors DESC LIMIT 5
 | datalake-ingest  | 6034    | 75040   | 0.0804      |
 | fraud-detector   | 6014    | 75333   | 0.0798      |
 +------------------+---------+---------+-------------+
-5 rows selected (238.798 seconds)
-0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205122309_b4868956-2f2d-4baf-9ffa-0e0ef8ad80b7): SELECT app_id, SUM(sla_breaches) AS calcule, SUM(sla_breaches_flag) AS drapeau
+5 rows selected (239.822 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205231210_1556ea61-3795-48cc-98a3-5648d665457c): SELECT app_id, SUM(sla_breaches) AS calcule, SUM(sla_breaches_flag) AS drapeau
 FROM processed_daily_app_metrics GROUP BY app_id ORDER BY calcule DESC LIMIT 5
+INFO  : No Stats for dora@processed_daily_app_metrics, Columns: sla_breaches, app_id, sla_breaches_flag
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:app_id, type:string, comment:null), FieldSchema(name:calcule, type:bigint, comment:null), FieldSchema(name:drapeau, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hadoop_20261205231210_1556ea61-3795-48cc-98a3-5648d665457c); Time taken: 0.295 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hadoop_20261205231210_1556ea61-3795-48cc-98a3-5648d665457c): SELECT app_id, SUM(sla_breaches) AS calcule, SUM(sla_breaches_flag) AS drapeau
 FROM processed_daily_app_metrics GROUP BY app_id ORDER BY calcule DESC LIMIT 5
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = hadoop_20261205231210_1556ea61-3795-48cc-98a3-5648d665457c
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:90
+INFO  : Submitting tokens for job: job_1796471214907_0072
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0072/
+INFO  : Starting Job = job_1796471214907_0072, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0072/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0072
+INFO  : Hadoop job information for Stage-1: number of mappers: 90; number of reducers: 1
+INFO  : 2026-12-05 23:12:20,371 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:12:25,497 Stage-1 map = 2%,  reduce = 0%, Cumulative CPU 3.65 sec
+INFO  : 2026-12-05 23:12:29,583 Stage-1 map = 4%,  reduce = 0%, Cumulative CPU 7.15 sec
+INFO  : 2026-12-05 23:12:32,654 Stage-1 map = 7%,  reduce = 0%, Cumulative CPU 10.82 sec
+INFO  : 2026-12-05 23:12:34,684 Stage-1 map = 9%,  reduce = 0%, Cumulative CPU 14.29 sec
+INFO  : 2026-12-05 23:12:37,749 Stage-1 map = 10%,  reduce = 0%, Cumulative CPU 16.25 sec
+INFO  : 2026-12-05 23:12:39,800 Stage-1 map = 11%,  reduce = 0%, Cumulative CPU 18.28 sec
+INFO  : 2026-12-05 23:12:40,816 Stage-1 map = 12%,  reduce = 0%, Cumulative CPU 20.21 sec
+INFO  : 2026-12-05 23:12:41,834 Stage-1 map = 13%,  reduce = 0%, Cumulative CPU 22.06 sec
+INFO  : 2026-12-05 23:12:43,864 Stage-1 map = 14%,  reduce = 0%, Cumulative CPU 23.89 sec
+INFO  : 2026-12-05 23:12:44,880 Stage-1 map = 16%,  reduce = 0%, Cumulative CPU 25.72 sec
+INFO  : 2026-12-05 23:12:46,909 Stage-1 map = 17%,  reduce = 0%, Cumulative CPU 27.54 sec
+INFO  : 2026-12-05 23:12:47,928 Stage-1 map = 18%,  reduce = 0%, Cumulative CPU 29.24 sec
+INFO  : 2026-12-05 23:12:49,964 Stage-1 map = 19%,  reduce = 0%, Cumulative CPU 31.12 sec
+INFO  : 2026-12-05 23:12:50,978 Stage-1 map = 20%,  reduce = 0%, Cumulative CPU 32.87 sec
+INFO  : 2026-12-05 23:12:53,009 Stage-1 map = 21%,  reduce = 0%, Cumulative CPU 34.99 sec
+INFO  : 2026-12-05 23:12:54,024 Stage-1 map = 22%,  reduce = 0%, Cumulative CPU 36.81 sec
+INFO  : 2026-12-05 23:12:56,053 Stage-1 map = 23%,  reduce = 0%, Cumulative CPU 38.73 sec
+INFO  : 2026-12-05 23:12:57,068 Stage-1 map = 24%,  reduce = 0%, Cumulative CPU 40.48 sec
+INFO  : 2026-12-05 23:12:59,101 Stage-1 map = 26%,  reduce = 0%, Cumulative CPU 42.68 sec
+INFO  : 2026-12-05 23:13:00,118 Stage-1 map = 27%,  reduce = 0%, Cumulative CPU 44.53 sec
+INFO  : 2026-12-05 23:13:02,150 Stage-1 map = 28%,  reduce = 0%, Cumulative CPU 46.65 sec
+INFO  : 2026-12-05 23:13:03,181 Stage-1 map = 29%,  reduce = 0%, Cumulative CPU 48.39 sec
+INFO  : 2026-12-05 23:13:05,212 Stage-1 map = 30%,  reduce = 0%, Cumulative CPU 50.51 sec
+INFO  : 2026-12-05 23:13:06,229 Stage-1 map = 31%,  reduce = 0%, Cumulative CPU 52.3 sec
+INFO  : 2026-12-05 23:13:08,262 Stage-1 map = 32%,  reduce = 0%, Cumulative CPU 54.44 sec
+INFO  : 2026-12-05 23:13:09,277 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 56.19 sec
+INFO  : 2026-12-05 23:13:12,329 Stage-1 map = 36%,  reduce = 0%, Cumulative CPU 59.93 sec
+INFO  : 2026-12-05 23:13:15,393 Stage-1 map = 38%,  reduce = 0%, Cumulative CPU 63.93 sec
+INFO  : 2026-12-05 23:13:19,456 Stage-1 map = 40%,  reduce = 0%, Cumulative CPU 67.68 sec
+INFO  : 2026-12-05 23:13:23,519 Stage-1 map = 42%,  reduce = 0%, Cumulative CPU 71.42 sec
+INFO  : 2026-12-05 23:13:27,612 Stage-1 map = 44%,  reduce = 0%, Cumulative CPU 75.64 sec
+INFO  : 2026-12-05 23:13:30,678 Stage-1 map = 47%,  reduce = 0%, Cumulative CPU 80.0 sec
+INFO  : 2026-12-05 23:13:34,751 Stage-1 map = 49%,  reduce = 0%, Cumulative CPU 83.67 sec
+INFO  : 2026-12-05 23:13:37,813 Stage-1 map = 51%,  reduce = 0%, Cumulative CPU 87.67 sec
+INFO  : 2026-12-05 23:13:41,886 Stage-1 map = 53%,  reduce = 0%, Cumulative CPU 91.42 sec
+INFO  : 2026-12-05 23:13:44,940 Stage-1 map = 54%,  reduce = 0%, Cumulative CPU 93.15 sec
+INFO  : 2026-12-05 23:13:46,986 Stage-1 map = 56%,  reduce = 0%, Cumulative CPU 94.84 sec
+INFO  : 2026-12-05 23:13:50,049 Stage-1 map = 57%,  reduce = 0%, Cumulative CPU 96.5 sec
+INFO  : 2026-12-05 23:13:53,088 Stage-1 map = 58%,  reduce = 0%, Cumulative CPU 98.14 sec
+INFO  : 2026-12-05 23:13:56,131 Stage-1 map = 59%,  reduce = 19%, Cumulative CPU 100.07 sec
+INFO  : 2026-12-05 23:13:59,180 Stage-1 map = 60%,  reduce = 19%, Cumulative CPU 101.74 sec
+INFO  : 2026-12-05 23:14:01,221 Stage-1 map = 60%,  reduce = 20%, Cumulative CPU 101.82 sec
+INFO  : 2026-12-05 23:14:02,237 Stage-1 map = 61%,  reduce = 20%, Cumulative CPU 103.46 sec
+INFO  : 2026-12-05 23:14:05,291 Stage-1 map = 62%,  reduce = 20%, Cumulative CPU 105.15 sec
+INFO  : 2026-12-05 23:14:07,320 Stage-1 map = 62%,  reduce = 21%, Cumulative CPU 105.19 sec
+INFO  : 2026-12-05 23:14:08,337 Stage-1 map = 63%,  reduce = 21%, Cumulative CPU 106.86 sec
+INFO  : 2026-12-05 23:14:11,383 Stage-1 map = 64%,  reduce = 21%, Cumulative CPU 108.55 sec
+INFO  : 2026-12-05 23:14:14,440 Stage-1 map = 66%,  reduce = 21%, Cumulative CPU 110.25 sec
+INFO  : 2026-12-05 23:14:17,483 Stage-1 map = 67%,  reduce = 21%, Cumulative CPU 111.89 sec
+INFO  : 2026-12-05 23:14:19,511 Stage-1 map = 67%,  reduce = 22%, Cumulative CPU 111.92 sec
+INFO  : 2026-12-05 23:14:20,530 Stage-1 map = 68%,  reduce = 22%, Cumulative CPU 113.57 sec
+INFO  : 2026-12-05 23:14:23,610 Stage-1 map = 69%,  reduce = 22%, Cumulative CPU 115.25 sec
+INFO  : 2026-12-05 23:14:25,638 Stage-1 map = 69%,  reduce = 23%, Cumulative CPU 115.29 sec
+INFO  : 2026-12-05 23:14:26,651 Stage-1 map = 70%,  reduce = 23%, Cumulative CPU 116.94 sec
+INFO  : 2026-12-05 23:14:29,700 Stage-1 map = 71%,  reduce = 23%, Cumulative CPU 118.64 sec
+INFO  : 2026-12-05 23:14:31,727 Stage-1 map = 71%,  reduce = 24%, Cumulative CPU 118.66 sec
+INFO  : 2026-12-05 23:14:32,740 Stage-1 map = 72%,  reduce = 24%, Cumulative CPU 120.31 sec
+INFO  : 2026-12-05 23:14:35,795 Stage-1 map = 73%,  reduce = 24%, Cumulative CPU 121.97 sec
+INFO  : 2026-12-05 23:14:37,821 Stage-1 map = 74%,  reduce = 24%, Cumulative CPU 123.64 sec
+INFO  : 2026-12-05 23:14:40,860 Stage-1 map = 76%,  reduce = 24%, Cumulative CPU 125.3 sec
+INFO  : 2026-12-05 23:14:43,903 Stage-1 map = 77%,  reduce = 25%, Cumulative CPU 126.99 sec
+INFO  : 2026-12-05 23:14:46,971 Stage-1 map = 78%,  reduce = 25%, Cumulative CPU 128.63 sec
+INFO  : 2026-12-05 23:14:50,018 Stage-1 map = 79%,  reduce = 26%, Cumulative CPU 130.36 sec
+INFO  : 2026-12-05 23:14:54,081 Stage-1 map = 80%,  reduce = 26%, Cumulative CPU 132.3 sec
+INFO  : 2026-12-05 23:14:56,114 Stage-1 map = 81%,  reduce = 27%, Cumulative CPU 134.03 sec
+INFO  : 2026-12-05 23:15:00,193 Stage-1 map = 82%,  reduce = 27%, Cumulative CPU 135.94 sec
+INFO  : 2026-12-05 23:15:02,230 Stage-1 map = 83%,  reduce = 27%, Cumulative CPU 137.67 sec
+INFO  : 2026-12-05 23:15:05,278 Stage-1 map = 84%,  reduce = 27%, Cumulative CPU 139.51 sec
+INFO  : 2026-12-05 23:15:07,307 Stage-1 map = 84%,  reduce = 28%, Cumulative CPU 139.54 sec
+INFO  : 2026-12-05 23:15:08,320 Stage-1 map = 86%,  reduce = 28%, Cumulative CPU 141.21 sec
+INFO  : 2026-12-05 23:15:11,371 Stage-1 map = 87%,  reduce = 28%, Cumulative CPU 142.85 sec
+INFO  : 2026-12-05 23:15:13,399 Stage-1 map = 87%,  reduce = 29%, Cumulative CPU 142.88 sec
+INFO  : 2026-12-05 23:15:14,418 Stage-1 map = 88%,  reduce = 29%, Cumulative CPU 144.57 sec
+INFO  : 2026-12-05 23:15:17,463 Stage-1 map = 89%,  reduce = 29%, Cumulative CPU 146.25 sec
+INFO  : 2026-12-05 23:15:19,491 Stage-1 map = 89%,  reduce = 30%, Cumulative CPU 146.28 sec
+INFO  : 2026-12-05 23:15:20,539 Stage-1 map = 90%,  reduce = 30%, Cumulative CPU 147.97 sec
+INFO  : 2026-12-05 23:15:23,581 Stage-1 map = 91%,  reduce = 30%, Cumulative CPU 149.69 sec
+INFO  : 2026-12-05 23:15:26,622 Stage-1 map = 92%,  reduce = 30%, Cumulative CPU 151.41 sec
+INFO  : 2026-12-05 23:15:29,663 Stage-1 map = 93%,  reduce = 30%, Cumulative CPU 153.06 sec
+INFO  : 2026-12-05 23:15:31,692 Stage-1 map = 93%,  reduce = 31%, Cumulative CPU 153.1 sec
+INFO  : 2026-12-05 23:15:32,730 Stage-1 map = 94%,  reduce = 31%, Cumulative CPU 154.73 sec
+INFO  : 2026-12-05 23:15:35,774 Stage-1 map = 96%,  reduce = 31%, Cumulative CPU 156.41 sec
+INFO  : 2026-12-05 23:15:37,806 Stage-1 map = 96%,  reduce = 32%, Cumulative CPU 156.46 sec
+INFO  : 2026-12-05 23:15:38,825 Stage-1 map = 97%,  reduce = 32%, Cumulative CPU 158.07 sec
+INFO  : 2026-12-05 23:15:41,868 Stage-1 map = 98%,  reduce = 32%, Cumulative CPU 159.68 sec
+INFO  : 2026-12-05 23:15:43,894 Stage-1 map = 98%,  reduce = 33%, Cumulative CPU 159.71 sec
+INFO  : 2026-12-05 23:15:44,937 Stage-1 map = 99%,  reduce = 33%, Cumulative CPU 161.38 sec
+INFO  : 2026-12-05 23:15:47,976 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 163.03 sec
+INFO  : 2026-12-05 23:15:48,989 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 164.28 sec
+INFO  : MapReduce Total cumulative CPU time: 2 minutes 44 seconds 280 msec
+INFO  : Ended Job = job_1796471214907_0072
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1796471214907_0073
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0073/
+INFO  : Starting Job = job_1796471214907_0073, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0073/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0073
+INFO  : Hadoop job information for Stage-2: number of mappers: 1; number of reducers: 1
+INFO  : 2026-12-05 23:16:02,030 Stage-2 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:16:06,122 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 1.08 sec
+INFO  : 2026-12-05 23:16:10,211 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 2.27 sec
+INFO  : MapReduce Total cumulative CPU time: 2 seconds 270 msec
+INFO  : Ended Job = job_1796471214907_0073
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 90  Reduce: 1   Cumulative CPU: 164.28 sec   HDFS Read: 3792191 HDFS Write: 538 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 2.27 sec   HDFS Read: 10443 HDFS Write: 279 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 2 minutes 46 seconds 550 msec
+INFO  : Completed executing command(queryId=hadoop_20261205231210_1556ea61-3795-48cc-98a3-5648d665457c); Time taken: 240.276 seconds
 +------------------+----------+----------+
 |      app_id      | calcule  | drapeau  |
 +------------------+----------+----------+
@@ -41,12 +569,161 @@ FROM processed_daily_app_metrics GROUP BY app_id ORDER BY calcule DESC LIMIT 5
 | fraud-detector   | 22399    | 22399    |
 | datalake-ingest  | 22394    | 22394    |
 +------------------+----------+----------+
-5 rows selected (236.633 seconds)
-0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205122705_6b9be710-0009-4ebf-b4bb-8694244fde89): SELECT team_name, SUM(events) AS events, SUM(errors) AS errors, SUM(sla_breaches) AS sla_breaches,
+5 rows selected (240.596 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205231611_a4aae81c-88f5-46ea-9409-83a4332c9f8c): SELECT team_name, SUM(events) AS events, SUM(errors) AS errors, SUM(sla_breaches) AS sla_breaches,
 MAX(run_budget) AS run_budget_eur
 FROM processed_daily_team_metrics GROUP BY team_name ORDER BY errors DESC
+INFO  : No Stats for dora@processed_daily_team_metrics, Columns: sla_breaches, events, errors, team_name, run_budget
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:team_name, type:string, comment:null), FieldSchema(name:events, type:bigint, comment:null), FieldSchema(name:errors, type:bigint, comment:null), FieldSchema(name:sla_breaches, type:bigint, comment:null), FieldSchema(name:run_budget_eur, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hadoop_20261205231611_a4aae81c-88f5-46ea-9409-83a4332c9f8c); Time taken: 0.265 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hadoop_20261205231611_a4aae81c-88f5-46ea-9409-83a4332c9f8c): SELECT team_name, SUM(events) AS events, SUM(errors) AS errors, SUM(sla_breaches) AS sla_breaches,
 MAX(run_budget) AS run_budget_eur
 FROM processed_daily_team_metrics GROUP BY team_name ORDER BY errors DESC
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = hadoop_20261205231611_a4aae81c-88f5-46ea-9409-83a4332c9f8c
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:90
+INFO  : Submitting tokens for job: job_1796471214907_0074
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0074/
+INFO  : Starting Job = job_1796471214907_0074, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0074/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0074
+INFO  : Hadoop job information for Stage-1: number of mappers: 90; number of reducers: 1
+INFO  : 2026-12-05 23:16:21,769 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:16:25,875 Stage-1 map = 2%,  reduce = 0%, Cumulative CPU 3.59 sec
+INFO  : 2026-12-05 23:16:28,936 Stage-1 map = 3%,  reduce = 0%, Cumulative CPU 5.48 sec
+INFO  : 2026-12-05 23:16:29,953 Stage-1 map = 4%,  reduce = 0%, Cumulative CPU 7.21 sec
+INFO  : 2026-12-05 23:16:31,987 Stage-1 map = 6%,  reduce = 0%, Cumulative CPU 9.02 sec
+INFO  : 2026-12-05 23:16:33,007 Stage-1 map = 7%,  reduce = 0%, Cumulative CPU 10.78 sec
+INFO  : 2026-12-05 23:16:35,040 Stage-1 map = 8%,  reduce = 0%, Cumulative CPU 12.59 sec
+INFO  : 2026-12-05 23:16:36,055 Stage-1 map = 9%,  reduce = 0%, Cumulative CPU 14.31 sec
+INFO  : 2026-12-05 23:16:38,100 Stage-1 map = 10%,  reduce = 0%, Cumulative CPU 16.11 sec
+INFO  : 2026-12-05 23:16:39,115 Stage-1 map = 11%,  reduce = 0%, Cumulative CPU 17.81 sec
+INFO  : 2026-12-05 23:16:41,147 Stage-1 map = 12%,  reduce = 0%, Cumulative CPU 19.68 sec
+INFO  : 2026-12-05 23:16:42,163 Stage-1 map = 13%,  reduce = 0%, Cumulative CPU 21.36 sec
+INFO  : 2026-12-05 23:16:44,197 Stage-1 map = 14%,  reduce = 0%, Cumulative CPU 23.17 sec
+INFO  : 2026-12-05 23:16:45,212 Stage-1 map = 16%,  reduce = 0%, Cumulative CPU 24.83 sec
+INFO  : 2026-12-05 23:16:47,264 Stage-1 map = 17%,  reduce = 0%, Cumulative CPU 26.66 sec
+INFO  : 2026-12-05 23:16:48,283 Stage-1 map = 18%,  reduce = 0%, Cumulative CPU 28.32 sec
+INFO  : 2026-12-05 23:16:50,319 Stage-1 map = 19%,  reduce = 0%, Cumulative CPU 30.13 sec
+INFO  : 2026-12-05 23:16:51,346 Stage-1 map = 20%,  reduce = 0%, Cumulative CPU 31.81 sec
+INFO  : 2026-12-05 23:16:53,383 Stage-1 map = 21%,  reduce = 0%, Cumulative CPU 33.58 sec
+INFO  : 2026-12-05 23:16:54,398 Stage-1 map = 22%,  reduce = 0%, Cumulative CPU 35.25 sec
+INFO  : 2026-12-05 23:16:56,432 Stage-1 map = 23%,  reduce = 0%, Cumulative CPU 37.05 sec
+INFO  : 2026-12-05 23:16:57,450 Stage-1 map = 24%,  reduce = 0%, Cumulative CPU 38.71 sec
+INFO  : 2026-12-05 23:16:59,479 Stage-1 map = 26%,  reduce = 0%, Cumulative CPU 40.55 sec
+INFO  : 2026-12-05 23:17:00,496 Stage-1 map = 27%,  reduce = 0%, Cumulative CPU 42.18 sec
+INFO  : 2026-12-05 23:17:02,544 Stage-1 map = 28%,  reduce = 0%, Cumulative CPU 44.66 sec
+INFO  : 2026-12-05 23:17:03,560 Stage-1 map = 29%,  reduce = 0%, Cumulative CPU 46.49 sec
+INFO  : 2026-12-05 23:17:06,612 Stage-1 map = 30%,  reduce = 0%, Cumulative CPU 48.62 sec
+INFO  : 2026-12-05 23:17:07,627 Stage-1 map = 31%,  reduce = 0%, Cumulative CPU 50.3 sec
+INFO  : 2026-12-05 23:17:10,686 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 54.13 sec
+INFO  : 2026-12-05 23:17:13,769 Stage-1 map = 36%,  reduce = 0%, Cumulative CPU 57.92 sec
+INFO  : 2026-12-05 23:17:16,826 Stage-1 map = 37%,  reduce = 0%, Cumulative CPU 59.74 sec
+INFO  : 2026-12-05 23:17:17,840 Stage-1 map = 38%,  reduce = 0%, Cumulative CPU 61.47 sec
+INFO  : 2026-12-05 23:17:20,894 Stage-1 map = 40%,  reduce = 0%, Cumulative CPU 65.33 sec
+INFO  : 2026-12-05 23:17:23,943 Stage-1 map = 41%,  reduce = 0%, Cumulative CPU 67.49 sec
+INFO  : 2026-12-05 23:17:24,964 Stage-1 map = 42%,  reduce = 0%, Cumulative CPU 69.24 sec
+INFO  : 2026-12-05 23:17:27,008 Stage-1 map = 44%,  reduce = 0%, Cumulative CPU 73.05 sec
+INFO  : 2026-12-05 23:17:31,073 Stage-1 map = 46%,  reduce = 0%, Cumulative CPU 75.16 sec
+INFO  : 2026-12-05 23:17:32,093 Stage-1 map = 47%,  reduce = 0%, Cumulative CPU 77.05 sec
+INFO  : 2026-12-05 23:17:34,135 Stage-1 map = 49%,  reduce = 0%, Cumulative CPU 80.92 sec
+INFO  : 2026-12-05 23:17:38,225 Stage-1 map = 51%,  reduce = 0%, Cumulative CPU 84.79 sec
+INFO  : 2026-12-05 23:17:41,273 Stage-1 map = 53%,  reduce = 0%, Cumulative CPU 88.51 sec
+INFO  : 2026-12-05 23:17:45,342 Stage-1 map = 54%,  reduce = 0%, Cumulative CPU 90.16 sec
+INFO  : 2026-12-05 23:17:48,391 Stage-1 map = 56%,  reduce = 0%, Cumulative CPU 91.82 sec
+INFO  : 2026-12-05 23:17:51,437 Stage-1 map = 57%,  reduce = 0%, Cumulative CPU 93.47 sec
+INFO  : 2026-12-05 23:17:54,505 Stage-1 map = 58%,  reduce = 0%, Cumulative CPU 95.13 sec
+INFO  : 2026-12-05 23:17:55,522 Stage-1 map = 58%,  reduce = 19%, Cumulative CPU 95.46 sec
+INFO  : 2026-12-05 23:17:57,552 Stage-1 map = 59%,  reduce = 19%, Cumulative CPU 97.08 sec
+INFO  : 2026-12-05 23:18:00,594 Stage-1 map = 60%,  reduce = 19%, Cumulative CPU 98.71 sec
+INFO  : 2026-12-05 23:18:01,608 Stage-1 map = 60%,  reduce = 20%, Cumulative CPU 98.79 sec
+INFO  : 2026-12-05 23:18:03,635 Stage-1 map = 61%,  reduce = 20%, Cumulative CPU 100.45 sec
+INFO  : 2026-12-05 23:18:06,687 Stage-1 map = 62%,  reduce = 20%, Cumulative CPU 102.09 sec
+INFO  : 2026-12-05 23:18:07,701 Stage-1 map = 62%,  reduce = 21%, Cumulative CPU 102.13 sec
+INFO  : 2026-12-05 23:18:09,727 Stage-1 map = 63%,  reduce = 21%, Cumulative CPU 103.78 sec
+INFO  : 2026-12-05 23:18:12,770 Stage-1 map = 64%,  reduce = 21%, Cumulative CPU 105.44 sec
+INFO  : 2026-12-05 23:18:14,797 Stage-1 map = 66%,  reduce = 21%, Cumulative CPU 107.19 sec
+INFO  : 2026-12-05 23:18:17,859 Stage-1 map = 67%,  reduce = 21%, Cumulative CPU 108.81 sec
+INFO  : 2026-12-05 23:18:19,886 Stage-1 map = 67%,  reduce = 22%, Cumulative CPU 108.84 sec
+INFO  : 2026-12-05 23:18:20,902 Stage-1 map = 68%,  reduce = 22%, Cumulative CPU 110.44 sec
+INFO  : 2026-12-05 23:18:23,952 Stage-1 map = 69%,  reduce = 22%, Cumulative CPU 112.15 sec
+INFO  : 2026-12-05 23:18:24,966 Stage-1 map = 69%,  reduce = 23%, Cumulative CPU 112.19 sec
+INFO  : 2026-12-05 23:18:27,015 Stage-1 map = 70%,  reduce = 23%, Cumulative CPU 113.86 sec
+INFO  : 2026-12-05 23:18:30,060 Stage-1 map = 71%,  reduce = 23%, Cumulative CPU 115.54 sec
+INFO  : 2026-12-05 23:18:31,075 Stage-1 map = 71%,  reduce = 24%, Cumulative CPU 115.56 sec
+INFO  : 2026-12-05 23:18:33,106 Stage-1 map = 72%,  reduce = 24%, Cumulative CPU 117.19 sec
+INFO  : 2026-12-05 23:18:36,149 Stage-1 map = 73%,  reduce = 24%, Cumulative CPU 118.87 sec
+INFO  : 2026-12-05 23:18:39,204 Stage-1 map = 74%,  reduce = 24%, Cumulative CPU 120.73 sec
+INFO  : 2026-12-05 23:18:42,252 Stage-1 map = 76%,  reduce = 24%, Cumulative CPU 122.5 sec
+INFO  : 2026-12-05 23:18:43,266 Stage-1 map = 76%,  reduce = 25%, Cumulative CPU 122.54 sec
+INFO  : 2026-12-05 23:18:45,298 Stage-1 map = 77%,  reduce = 25%, Cumulative CPU 124.24 sec
+INFO  : 2026-12-05 23:18:48,340 Stage-1 map = 78%,  reduce = 25%, Cumulative CPU 125.95 sec
+INFO  : 2026-12-05 23:18:49,360 Stage-1 map = 78%,  reduce = 26%, Cumulative CPU 125.99 sec
+INFO  : 2026-12-05 23:18:51,388 Stage-1 map = 79%,  reduce = 26%, Cumulative CPU 127.7 sec
+INFO  : 2026-12-05 23:18:54,435 Stage-1 map = 80%,  reduce = 26%, Cumulative CPU 129.43 sec
+INFO  : 2026-12-05 23:18:55,450 Stage-1 map = 80%,  reduce = 27%, Cumulative CPU 129.46 sec
+INFO  : 2026-12-05 23:18:57,486 Stage-1 map = 81%,  reduce = 27%, Cumulative CPU 131.11 sec
+INFO  : 2026-12-05 23:19:00,542 Stage-1 map = 82%,  reduce = 27%, Cumulative CPU 132.79 sec
+INFO  : 2026-12-05 23:19:03,590 Stage-1 map = 83%,  reduce = 27%, Cumulative CPU 134.51 sec
+INFO  : 2026-12-05 23:19:06,639 Stage-1 map = 84%,  reduce = 27%, Cumulative CPU 136.2 sec
+INFO  : 2026-12-05 23:19:07,657 Stage-1 map = 84%,  reduce = 28%, Cumulative CPU 136.24 sec
+INFO  : 2026-12-05 23:19:09,685 Stage-1 map = 86%,  reduce = 28%, Cumulative CPU 137.96 sec
+INFO  : 2026-12-05 23:19:12,740 Stage-1 map = 87%,  reduce = 28%, Cumulative CPU 139.73 sec
+INFO  : 2026-12-05 23:19:13,755 Stage-1 map = 87%,  reduce = 29%, Cumulative CPU 139.75 sec
+INFO  : 2026-12-05 23:19:15,783 Stage-1 map = 88%,  reduce = 29%, Cumulative CPU 141.51 sec
+INFO  : 2026-12-05 23:19:18,827 Stage-1 map = 89%,  reduce = 29%, Cumulative CPU 143.22 sec
+INFO  : 2026-12-05 23:19:19,848 Stage-1 map = 89%,  reduce = 30%, Cumulative CPU 143.24 sec
+INFO  : 2026-12-05 23:19:21,876 Stage-1 map = 90%,  reduce = 30%, Cumulative CPU 145.08 sec
+INFO  : 2026-12-05 23:19:24,932 Stage-1 map = 91%,  reduce = 30%, Cumulative CPU 146.8 sec
+INFO  : 2026-12-05 23:19:27,977 Stage-1 map = 92%,  reduce = 30%, Cumulative CPU 148.68 sec
+INFO  : 2026-12-05 23:19:31,020 Stage-1 map = 93%,  reduce = 31%, Cumulative CPU 150.43 sec
+INFO  : 2026-12-05 23:19:33,046 Stage-1 map = 94%,  reduce = 31%, Cumulative CPU 152.12 sec
+INFO  : 2026-12-05 23:19:37,114 Stage-1 map = 96%,  reduce = 32%, Cumulative CPU 153.85 sec
+INFO  : 2026-12-05 23:19:39,149 Stage-1 map = 97%,  reduce = 32%, Cumulative CPU 155.55 sec
+INFO  : 2026-12-05 23:19:43,208 Stage-1 map = 98%,  reduce = 32%, Cumulative CPU 157.43 sec
+INFO  : 2026-12-05 23:19:45,243 Stage-1 map = 99%,  reduce = 32%, Cumulative CPU 159.14 sec
+INFO  : 2026-12-05 23:19:48,289 Stage-1 map = 100%,  reduce = 32%, Cumulative CPU 160.87 sec
+INFO  : 2026-12-05 23:19:49,303 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 162.25 sec
+INFO  : MapReduce Total cumulative CPU time: 2 minutes 42 seconds 260 msec
+INFO  : Ended Job = job_1796471214907_0074
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1796471214907_0075
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0075/
+INFO  : Starting Job = job_1796471214907_0075, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0075/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0075
+INFO  : Hadoop job information for Stage-2: number of mappers: 1; number of reducers: 1
+INFO  : 2026-12-05 23:20:01,906 Stage-2 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:20:05,979 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 1.02 sec
+INFO  : 2026-12-05 23:20:11,084 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 2.22 sec
+INFO  : MapReduce Total cumulative CPU time: 2 seconds 220 msec
+INFO  : Ended Job = job_1796471214907_0075
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 90  Reduce: 1   Cumulative CPU: 162.26 sec   HDFS Read: 3831241 HDFS Write: 334 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 2.22 sec   HDFS Read: 11252 HDFS Write: 367 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 2 minutes 44 seconds 480 msec
+INFO  : Completed executing command(queryId=hadoop_20261205231611_a4aae81c-88f5-46ea-9409-83a4332c9f8c); Time taken: 240.575 seconds
 +----------------+---------+---------+---------------+-----------------+
 |   team_name    | events  | errors  | sla_breaches  | run_budget_eur  |
 +----------------+---------+---------+---------------+-----------------+
@@ -57,10 +734,161 @@ FROM processed_daily_team_metrics GROUP BY team_name ORDER BY errors DESC
 | Mobile         | 150401  | 11772   | 44469         | 300000          |
 | Identity       | 149361  | 11587   | 43993         | 360000          |
 +----------------+---------+---------+---------------+-----------------+
-6 rows selected (241.583 seconds)
-0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205123107_9686e3b5-14e5-4218-ba1a-d5ba8303381f): SELECT app_id, COUNT(*) AS incidents, MAX(errors) AS max_5xx_dans_une_heure
+6 rows selected (240.872 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205232012_b4601335-a5a4-4ab2-bca4-0e8c1bb11ad5): SELECT app_id, COUNT(*) AS incidents, MAX(errors) AS max_5xx_dans_une_heure
 FROM processed_incident_candidates GROUP BY app_id ORDER BY incidents DESC LIMIT 5
+INFO  : No Stats for dora@processed_incident_candidates, Columns: app_id, errors
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:app_id, type:string, comment:null), FieldSchema(name:incidents, type:bigint, comment:null), FieldSchema(name:max_5xx_dans_une_heure, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hadoop_20261205232012_b4601335-a5a4-4ab2-bca4-0e8c1bb11ad5); Time taken: 0.275 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hadoop_20261205232012_b4601335-a5a4-4ab2-bca4-0e8c1bb11ad5): SELECT app_id, COUNT(*) AS incidents, MAX(errors) AS max_5xx_dans_une_heure
 FROM processed_incident_candidates GROUP BY app_id ORDER BY incidents DESC LIMIT 5
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = hadoop_20261205232012_b4601335-a5a4-4ab2-bca4-0e8c1bb11ad5
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:86
+INFO  : Submitting tokens for job: job_1796471214907_0076
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0076/
+INFO  : Starting Job = job_1796471214907_0076, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0076/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0076
+INFO  : Hadoop job information for Stage-1: number of mappers: 86; number of reducers: 1
+INFO  : 2026-12-05 23:20:22,432 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:20:26,533 Stage-1 map = 2%,  reduce = 0%, Cumulative CPU 3.46 sec
+INFO  : 2026-12-05 23:20:29,588 Stage-1 map = 5%,  reduce = 0%, Cumulative CPU 7.01 sec
+INFO  : 2026-12-05 23:20:32,637 Stage-1 map = 7%,  reduce = 0%, Cumulative CPU 10.5 sec
+INFO  : 2026-12-05 23:20:35,687 Stage-1 map = 8%,  reduce = 0%, Cumulative CPU 12.33 sec
+INFO  : 2026-12-05 23:20:36,718 Stage-1 map = 9%,  reduce = 0%, Cumulative CPU 14.05 sec
+INFO  : 2026-12-05 23:20:38,752 Stage-1 map = 10%,  reduce = 0%, Cumulative CPU 15.82 sec
+INFO  : 2026-12-05 23:20:39,767 Stage-1 map = 12%,  reduce = 0%, Cumulative CPU 17.45 sec
+INFO  : 2026-12-05 23:20:41,800 Stage-1 map = 13%,  reduce = 0%, Cumulative CPU 19.24 sec
+INFO  : 2026-12-05 23:20:42,815 Stage-1 map = 14%,  reduce = 0%, Cumulative CPU 20.9 sec
+INFO  : 2026-12-05 23:20:44,847 Stage-1 map = 15%,  reduce = 0%, Cumulative CPU 23.02 sec
+INFO  : 2026-12-05 23:20:45,873 Stage-1 map = 16%,  reduce = 0%, Cumulative CPU 24.73 sec
+INFO  : 2026-12-05 23:20:47,904 Stage-1 map = 17%,  reduce = 0%, Cumulative CPU 26.52 sec
+INFO  : 2026-12-05 23:20:48,919 Stage-1 map = 19%,  reduce = 0%, Cumulative CPU 28.19 sec
+INFO  : 2026-12-05 23:20:50,956 Stage-1 map = 20%,  reduce = 0%, Cumulative CPU 30.03 sec
+INFO  : 2026-12-05 23:20:51,970 Stage-1 map = 21%,  reduce = 0%, Cumulative CPU 31.65 sec
+INFO  : 2026-12-05 23:20:53,999 Stage-1 map = 22%,  reduce = 0%, Cumulative CPU 33.45 sec
+INFO  : 2026-12-05 23:20:55,013 Stage-1 map = 23%,  reduce = 0%, Cumulative CPU 35.09 sec
+INFO  : 2026-12-05 23:20:57,044 Stage-1 map = 24%,  reduce = 0%, Cumulative CPU 36.8 sec
+INFO  : 2026-12-05 23:20:58,059 Stage-1 map = 26%,  reduce = 0%, Cumulative CPU 38.52 sec
+INFO  : 2026-12-05 23:21:00,101 Stage-1 map = 27%,  reduce = 0%, Cumulative CPU 40.34 sec
+INFO  : 2026-12-05 23:21:01,121 Stage-1 map = 28%,  reduce = 0%, Cumulative CPU 42.0 sec
+INFO  : 2026-12-05 23:21:03,159 Stage-1 map = 29%,  reduce = 0%, Cumulative CPU 44.41 sec
+INFO  : 2026-12-05 23:21:04,173 Stage-1 map = 30%,  reduce = 0%, Cumulative CPU 46.12 sec
+INFO  : 2026-12-05 23:21:07,223 Stage-1 map = 31%,  reduce = 0%, Cumulative CPU 48.17 sec
+INFO  : 2026-12-05 23:21:08,241 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 49.94 sec
+INFO  : 2026-12-05 23:21:10,288 Stage-1 map = 34%,  reduce = 0%, Cumulative CPU 52.07 sec
+INFO  : 2026-12-05 23:21:11,305 Stage-1 map = 35%,  reduce = 0%, Cumulative CPU 53.69 sec
+INFO  : 2026-12-05 23:21:14,351 Stage-1 map = 37%,  reduce = 0%, Cumulative CPU 57.24 sec
+INFO  : 2026-12-05 23:21:17,406 Stage-1 map = 38%,  reduce = 0%, Cumulative CPU 59.43 sec
+INFO  : 2026-12-05 23:21:18,423 Stage-1 map = 40%,  reduce = 0%, Cumulative CPU 61.05 sec
+INFO  : 2026-12-05 23:21:20,472 Stage-1 map = 41%,  reduce = 0%, Cumulative CPU 62.91 sec
+INFO  : 2026-12-05 23:21:21,488 Stage-1 map = 42%,  reduce = 0%, Cumulative CPU 64.68 sec
+INFO  : 2026-12-05 23:21:24,539 Stage-1 map = 43%,  reduce = 0%, Cumulative CPU 66.84 sec
+INFO  : 2026-12-05 23:21:25,558 Stage-1 map = 44%,  reduce = 0%, Cumulative CPU 68.73 sec
+INFO  : 2026-12-05 23:21:27,590 Stage-1 map = 47%,  reduce = 0%, Cumulative CPU 72.54 sec
+INFO  : 2026-12-05 23:21:29,625 Stage-1 map = 48%,  reduce = 0%, Cumulative CPU 74.68 sec
+INFO  : 2026-12-05 23:21:30,649 Stage-1 map = 49%,  reduce = 0%, Cumulative CPU 76.46 sec
+INFO  : 2026-12-05 23:21:32,680 Stage-1 map = 50%,  reduce = 0%, Cumulative CPU 78.48 sec
+INFO  : 2026-12-05 23:21:33,694 Stage-1 map = 51%,  reduce = 0%, Cumulative CPU 80.31 sec
+INFO  : 2026-12-05 23:21:35,735 Stage-1 map = 52%,  reduce = 0%, Cumulative CPU 82.35 sec
+INFO  : 2026-12-05 23:21:36,750 Stage-1 map = 53%,  reduce = 0%, Cumulative CPU 84.16 sec
+INFO  : 2026-12-05 23:21:39,793 Stage-1 map = 55%,  reduce = 0%, Cumulative CPU 85.78 sec
+INFO  : 2026-12-05 23:21:42,837 Stage-1 map = 56%,  reduce = 0%, Cumulative CPU 87.52 sec
+INFO  : 2026-12-05 23:21:45,913 Stage-1 map = 57%,  reduce = 0%, Cumulative CPU 89.13 sec
+INFO  : 2026-12-05 23:21:48,970 Stage-1 map = 58%,  reduce = 0%, Cumulative CPU 90.77 sec
+INFO  : 2026-12-05 23:21:49,985 Stage-1 map = 58%,  reduce = 19%, Cumulative CPU 91.1 sec
+INFO  : 2026-12-05 23:21:52,021 Stage-1 map = 59%,  reduce = 19%, Cumulative CPU 92.75 sec
+INFO  : 2026-12-05 23:21:55,068 Stage-1 map = 60%,  reduce = 19%, Cumulative CPU 94.34 sec
+INFO  : 2026-12-05 23:21:56,089 Stage-1 map = 60%,  reduce = 20%, Cumulative CPU 94.39 sec
+INFO  : 2026-12-05 23:21:58,115 Stage-1 map = 62%,  reduce = 20%, Cumulative CPU 96.03 sec
+INFO  : 2026-12-05 23:22:01,159 Stage-1 map = 63%,  reduce = 20%, Cumulative CPU 97.65 sec
+INFO  : 2026-12-05 23:22:02,173 Stage-1 map = 63%,  reduce = 21%, Cumulative CPU 97.69 sec
+INFO  : 2026-12-05 23:22:04,202 Stage-1 map = 64%,  reduce = 21%, Cumulative CPU 99.41 sec
+INFO  : 2026-12-05 23:22:06,229 Stage-1 map = 65%,  reduce = 21%, Cumulative CPU 101.03 sec
+INFO  : 2026-12-05 23:22:08,290 Stage-1 map = 65%,  reduce = 22%, Cumulative CPU 101.08 sec
+INFO  : 2026-12-05 23:22:09,303 Stage-1 map = 66%,  reduce = 22%, Cumulative CPU 102.7 sec
+INFO  : 2026-12-05 23:22:12,343 Stage-1 map = 67%,  reduce = 22%, Cumulative CPU 104.42 sec
+INFO  : 2026-12-05 23:22:15,394 Stage-1 map = 69%,  reduce = 22%, Cumulative CPU 106.11 sec
+INFO  : 2026-12-05 23:22:18,448 Stage-1 map = 70%,  reduce = 22%, Cumulative CPU 107.91 sec
+INFO  : 2026-12-05 23:22:19,466 Stage-1 map = 70%,  reduce = 23%, Cumulative CPU 107.94 sec
+INFO  : 2026-12-05 23:22:21,501 Stage-1 map = 71%,  reduce = 23%, Cumulative CPU 109.6 sec
+INFO  : 2026-12-05 23:22:24,542 Stage-1 map = 72%,  reduce = 23%, Cumulative CPU 111.25 sec
+INFO  : 2026-12-05 23:22:25,556 Stage-1 map = 72%,  reduce = 24%, Cumulative CPU 111.28 sec
+INFO  : 2026-12-05 23:22:27,584 Stage-1 map = 73%,  reduce = 24%, Cumulative CPU 112.97 sec
+INFO  : 2026-12-05 23:22:30,645 Stage-1 map = 74%,  reduce = 24%, Cumulative CPU 114.62 sec
+INFO  : 2026-12-05 23:22:31,661 Stage-1 map = 74%,  reduce = 25%, Cumulative CPU 114.66 sec
+INFO  : 2026-12-05 23:22:33,695 Stage-1 map = 76%,  reduce = 25%, Cumulative CPU 116.29 sec
+INFO  : 2026-12-05 23:22:36,742 Stage-1 map = 77%,  reduce = 25%, Cumulative CPU 117.9 sec
+INFO  : 2026-12-05 23:22:37,757 Stage-1 map = 77%,  reduce = 26%, Cumulative CPU 117.95 sec
+INFO  : 2026-12-05 23:22:39,784 Stage-1 map = 78%,  reduce = 26%, Cumulative CPU 119.58 sec
+INFO  : 2026-12-05 23:22:42,844 Stage-1 map = 79%,  reduce = 26%, Cumulative CPU 121.22 sec
+INFO  : 2026-12-05 23:22:45,893 Stage-1 map = 80%,  reduce = 26%, Cumulative CPU 122.89 sec
+INFO  : 2026-12-05 23:22:48,932 Stage-1 map = 81%,  reduce = 26%, Cumulative CPU 124.52 sec
+INFO  : 2026-12-05 23:22:49,946 Stage-1 map = 81%,  reduce = 27%, Cumulative CPU 124.56 sec
+INFO  : 2026-12-05 23:22:52,004 Stage-1 map = 83%,  reduce = 27%, Cumulative CPU 126.27 sec
+INFO  : 2026-12-05 23:22:55,045 Stage-1 map = 84%,  reduce = 27%, Cumulative CPU 127.93 sec
+INFO  : 2026-12-05 23:22:56,059 Stage-1 map = 84%,  reduce = 28%, Cumulative CPU 127.97 sec
+INFO  : 2026-12-05 23:22:58,088 Stage-1 map = 85%,  reduce = 28%, Cumulative CPU 129.6 sec
+INFO  : 2026-12-05 23:23:01,130 Stage-1 map = 86%,  reduce = 28%, Cumulative CPU 131.22 sec
+INFO  : 2026-12-05 23:23:02,144 Stage-1 map = 86%,  reduce = 29%, Cumulative CPU 131.28 sec
+INFO  : 2026-12-05 23:23:04,213 Stage-1 map = 87%,  reduce = 29%, Cumulative CPU 132.94 sec
+INFO  : 2026-12-05 23:23:07,258 Stage-1 map = 88%,  reduce = 29%, Cumulative CPU 134.58 sec
+INFO  : 2026-12-05 23:23:10,304 Stage-1 map = 90%,  reduce = 29%, Cumulative CPU 136.28 sec
+INFO  : 2026-12-05 23:23:13,347 Stage-1 map = 91%,  reduce = 29%, Cumulative CPU 137.96 sec
+INFO  : 2026-12-05 23:23:14,382 Stage-1 map = 91%,  reduce = 30%, Cumulative CPU 137.99 sec
+INFO  : 2026-12-05 23:23:16,408 Stage-1 map = 92%,  reduce = 30%, Cumulative CPU 139.59 sec
+INFO  : 2026-12-05 23:23:18,435 Stage-1 map = 93%,  reduce = 30%, Cumulative CPU 141.22 sec
+INFO  : 2026-12-05 23:23:20,461 Stage-1 map = 93%,  reduce = 31%, Cumulative CPU 141.25 sec
+INFO  : 2026-12-05 23:23:22,488 Stage-1 map = 94%,  reduce = 31%, Cumulative CPU 142.93 sec
+INFO  : 2026-12-05 23:23:24,515 Stage-1 map = 95%,  reduce = 31%, Cumulative CPU 144.57 sec
+INFO  : 2026-12-05 23:23:25,546 Stage-1 map = 95%,  reduce = 32%, Cumulative CPU 144.62 sec
+INFO  : 2026-12-05 23:23:27,574 Stage-1 map = 97%,  reduce = 32%, Cumulative CPU 146.27 sec
+INFO  : 2026-12-05 23:23:30,621 Stage-1 map = 98%,  reduce = 32%, Cumulative CPU 147.93 sec
+INFO  : 2026-12-05 23:23:31,635 Stage-1 map = 98%,  reduce = 33%, Cumulative CPU 147.97 sec
+INFO  : 2026-12-05 23:23:33,667 Stage-1 map = 99%,  reduce = 33%, Cumulative CPU 149.63 sec
+INFO  : 2026-12-05 23:23:37,741 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 151.37 sec
+INFO  : 2026-12-05 23:23:38,753 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 152.49 sec
+INFO  : MapReduce Total cumulative CPU time: 2 minutes 32 seconds 490 msec
+INFO  : Ended Job = job_1796471214907_0076
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_1796471214907_0077
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0077/
+INFO  : Starting Job = job_1796471214907_0077, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0077/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0077
+INFO  : Hadoop job information for Stage-2: number of mappers: 1; number of reducers: 1
+INFO  : 2026-12-05 23:23:51,745 Stage-2 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:23:55,826 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 1.02 sec
+INFO  : 2026-12-05 23:23:58,873 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 2.18 sec
+INFO  : MapReduce Total cumulative CPU time: 2 seconds 180 msec
+INFO  : Ended Job = job_1796471214907_0077
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 86  Reduce: 1   Cumulative CPU: 152.49 sec   HDFS Read: 3462747 HDFS Write: 490 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 2.18 sec   HDFS Read: 10156 HDFS Write: 238 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 2 minutes 34 seconds 670 msec
+INFO  : Completed executing command(queryId=hadoop_20261205232012_b4601335-a5a4-4ab2-bca4-0e8c1bb11ad5); Time taken: 228.491 seconds
 +-----------------+------------+-------------------------+
 |     app_id      | incidents  | max_5xx_dans_une_heure  |
 +-----------------+------------+-------------------------+
@@ -70,18 +898,54 @@ FROM processed_incident_candidates GROUP BY app_id ORDER BY incidents DESC LIMIT
 | ticketing-api   | 32         | 9                       |
 | payment-api     | 30         | 8                       |
 +-----------------+------------+-------------------------+
-5 rows selected (227.43 seconds)
-0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205123454_8b12ce5e-295a-4e4c-8784-4e7c88f8a180): SELECT run_id, rows_in, rows_valid, rows_rejected, rejected_by_reason, warn_sla_flag_mismatch,
+5 rows selected (228.792 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205232400_33192bae-33fa-4d68-8b04-ed4f94f39e4a): SELECT run_id, rows_in, rows_valid, rows_rejected, rejected_by_reason, warn_sla_flag_mismatch,
 warn_events_before_deploy, incidents, duration_s
 FROM audit_run_summary ORDER BY run_ts DESC LIMIT 1
+INFO  : No Stats for dora@audit_run_summary, Columns: rejected_by_reason, run_id, warn_events_before_deploy, rows_valid, incidents, rows_rejected, rows_in, warn_sla_flag_mismatch, duration_s, run_ts
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:run_id, type:string, comment:null), FieldSchema(name:rows_in, type:bigint, comment:null), FieldSchema(name:rows_valid, type:bigint, comment:null), FieldSchema(name:rows_rejected, type:bigint, comment:null), FieldSchema(name:rejected_by_reason, type:string, comment:null), FieldSchema(name:warn_sla_flag_mismatch, type:bigint, comment:null), FieldSchema(name:warn_events_before_deploy, type:bigint, comment:null), FieldSchema(name:incidents, type:bigint, comment:null), FieldSchema(name:duration_s, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=hadoop_20261205232400_33192bae-33fa-4d68-8b04-ed4f94f39e4a); Time taken: 0.211 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=hadoop_20261205232400_33192bae-33fa-4d68-8b04-ed4f94f39e4a): SELECT run_id, rows_in, rows_valid, rows_rejected, rejected_by_reason, warn_sla_flag_mismatch,
 warn_events_before_deploy, incidents, duration_s
 FROM audit_run_summary ORDER BY run_ts DESC LIMIT 1
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = hadoop_20261205232400_33192bae-33fa-4d68-8b04-ed4f94f39e4a
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:6
+INFO  : Submitting tokens for job: job_1796471214907_0078
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://tp-hadoop:8088/proxy/application_1796471214907_0078/
+INFO  : Starting Job = job_1796471214907_0078, Tracking URL = http://tp-hadoop:8088/proxy/application_1796471214907_0078/
+INFO  : Kill Command = /opt/hadoop/bin/mapred job  -kill job_1796471214907_0078
+INFO  : Hadoop job information for Stage-1: number of mappers: 6; number of reducers: 1
+INFO  : 2026-12-05 23:24:11,788 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-05 23:24:15,885 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 3.37 sec
+INFO  : 2026-12-05 23:24:18,948 Stage-1 map = 67%,  reduce = 0%, Cumulative CPU 6.69 sec
+INFO  : 2026-12-05 23:24:21,997 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 10.3 sec
+INFO  : 2026-12-05 23:24:24,042 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 11.6 sec
+INFO  : MapReduce Total cumulative CPU time: 11 seconds 600 msec
+INFO  : Ended Job = job_1796471214907_0078
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1: Map: 6  Reduce: 1   Cumulative CPU: 11.6 sec   HDFS Read: 87621 HDFS Write: 150 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 11 seconds 600 msec
+INFO  : Completed executing command(queryId=hadoop_20261205232400_33192bae-33fa-4d68-8b04-ed4f94f39e4a); Time taken: 23.889 seconds
 +---------------+----------+-------------+----------------+---------------------+-------------------------+----------------------------+------------+-------------+
 |    run_id     | rows_in  | rows_valid  | rows_rejected  | rejected_by_reason  | warn_sla_flag_mismatch  | warn_events_before_deploy  | incidents  | duration_s  |
 +---------------+----------+-------------+----------------+---------------------+-------------------------+----------------------------+------------+-------------+
-| 4b0dc03935b2  | 900000   | 900000      | 0              | {}                  | 0                       | 428554                     | 309        | 195.4       |
+| 38c2145ac8ae  | 900000   | 900000      | 0              | {}                  | 0                       | 428554                     | 309        | 234.8       |
 +---------------+----------+-------------+----------------+---------------------+-------------------------+----------------------------+------------+-------------+
-1 row selected (19.912 seconds)
+1 row selected (24.116 seconds)
 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> Closing: 0: jdbc:hive2://localhost:10000/default;auth=noSasl
 Connecting to jdbc:hive2://localhost:10000/default;auth=noSasl
 Connected to: Apache Hive (version 4.0.1)
