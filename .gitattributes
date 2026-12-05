@@ -1,0 +1,5 @@
+# fins de ligne LF : ces fichiers tournent dans le conteneur Linux
+*.sh text eol=lf
+*.py text eol=lf
+*.hql text eol=lf
+*.hb text eol=lf
