@@ -1,0 +1,42 @@
+cellules 25920
+total : observés 309, attendus 359.7
+
+application : observés, attendus
+auth-service : 7, 29.8
+billing-worker : 20, 31.8
+crm-sync : 16, 25.5
+datalake-ingest : 26, 30.9
+fraud-detector : 37, 30.7
+identity-portal : 22, 24.6
+metrics-api : 43, 26.4
+mobile-backend : 23, 24.2
+notification-api : 18, 30.6
+payment-api : 30, 38.6
+risk-engine : 35, 30.6
+ticketing-api : 32, 36.0
+
+heure : observés, attendus
+0 : 8, 14.1
+1 : 8, 15.4
+2 : 5, 14.9
+3 : 20, 14.0
+4 : 19, 14.5
+5 : 9, 14.6
+6 : 13, 15.7
+7 : 22, 15.0
+8 : 10, 15.0
+9 : 0, 14.9
+10 : 11, 14.8
+11 : 17, 14.7
+12 : 9, 15.6
+13 : 13, 15.1
+14 : 16, 14.3
+15 : 23, 15.4
+16 : 5, 15.3
+17 : 34, 15.5
+18 : 18, 15.0
+19 : 4, 14.8
+20 : 4, 15.3
+21 : 14, 15.3
+22 : 15, 14.6
+23 : 12, 15.9

@@ -5,11 +5,10 @@ SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat;
 
 -- Q0 (partitions Hive contre dossiers HDFS) : à voir run_all.sh
 
--- Q1 : volume d'événements par jour (3 premiers jours affichés)
+-- Q1 : volume d'événements par jour
 -- Additionne les événements de toutes les applications pour chaque date
--- LIMIT 3 après le tri croissant : seules les 3 premières dates s'affichent
 SELECT event_date, SUM(events) AS events FROM processed_daily_app_metrics
-GROUP BY event_date ORDER BY event_date LIMIT 3;
+GROUP BY event_date ORDER BY event_date;
 
 -- Q2 : applications les plus en erreur sur 90 jours
 -- Total des erreurs et des événements de chaque application, puis taux arrondi à 4 décimales

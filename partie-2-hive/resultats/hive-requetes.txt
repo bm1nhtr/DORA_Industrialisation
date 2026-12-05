@@ -1,0 +1,125 @@
+Connecting to jdbc:hive2://localhost:10000/default;auth=noSasl
+Connected to: Apache Hive (version 4.0.1)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://localhost:10000/default> INFO  : Compiling command(queryId=hadoop_20261205121511_45c52dfa-02bc-47b8-b801-11c6e2976afe): USE dora
+No rows affected (0.054 seconds)
+0: jdbc:hive2://localhost:10000/default> No rows affected (0.006 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205121511_5f7c38f8-e95e-41f8-bcff-fd2fa0f6c4bf): SELECT event_date, SUM(events) AS events FROM processed_daily_app_metrics
+GROUP BY event_date ORDER BY event_date LIMIT 3
+GROUP BY event_date ORDER BY event_date LIMIT 3
++-------------+---------+
+| event_date  | events  |
++-------------+---------+
+| 2025-12-01  | 10000   |
+| 2025-12-02  | 10000   |
+| 2025-12-03  | 10000   |
++-------------+---------+
+3 rows selected (239.084 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205121910_d3928213-7141-4e9e-8b5e-1b34ec99c908): SELECT app_id, SUM(errors) AS errors, SUM(events) AS events, ROUND(SUM(errors)/SUM(events), 4) AS error_rate
+FROM processed_daily_app_metrics GROUP BY app_id ORDER BY errors DESC LIMIT 5
+FROM processed_daily_app_metrics GROUP BY app_id ORDER BY errors DESC LIMIT 5
++------------------+---------+---------+-------------+
+|      app_id      | errors  | events  | error_rate  |
++------------------+---------+---------+-------------+
+| payment-api      | 6247    | 74785   | 0.0835      |
+| ticketing-api    | 6222    | 74972   | 0.083       |
+| risk-engine      | 6084    | 75596   | 0.0805      |
+| datalake-ingest  | 6034    | 75040   | 0.0804      |
+| fraud-detector   | 6014    | 75333   | 0.0798      |
++------------------+---------+---------+-------------+
+5 rows selected (238.798 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205122309_b4868956-2f2d-4baf-9ffa-0e0ef8ad80b7): SELECT app_id, SUM(sla_breaches) AS calcule, SUM(sla_breaches_flag) AS drapeau
+FROM processed_daily_app_metrics GROUP BY app_id ORDER BY calcule DESC LIMIT 5
+FROM processed_daily_app_metrics GROUP BY app_id ORDER BY calcule DESC LIMIT 5
++------------------+----------+----------+
+|      app_id      | calcule  | drapeau  |
++------------------+----------+----------+
+| mobile-backend   | 22679    | 22679    |
+| risk-engine      | 22592    | 22592    |
+| ticketing-api    | 22405    | 22405    |
+| fraud-detector   | 22399    | 22399    |
+| datalake-ingest  | 22394    | 22394    |
++------------------+----------+----------+
+5 rows selected (236.633 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205122705_6b9be710-0009-4ebf-b4bb-8694244fde89): SELECT team_name, SUM(events) AS events, SUM(errors) AS errors, SUM(sla_breaches) AS sla_breaches,
+MAX(run_budget) AS run_budget_eur
+FROM processed_daily_team_metrics GROUP BY team_name ORDER BY errors DESC
+MAX(run_budget) AS run_budget_eur
+FROM processed_daily_team_metrics GROUP BY team_name ORDER BY errors DESC
++----------------+---------+---------+---------------+-----------------+
+|   team_name    | events  | errors  | sla_breaches  | run_budget_eur  |
++----------------+---------+---------+---------------+-----------------+
+| Payments       | 148797  | 12205   | 44146         | 420000          |
+| Risk           | 150929  | 12098   | 44991         | 520000          |
+| Support        | 150559  | 12096   | 44773         | 180000          |
+| Data Platform  | 149953  | 11861   | 44777         | 610000          |
+| Mobile         | 150401  | 11772   | 44469         | 300000          |
+| Identity       | 149361  | 11587   | 43993         | 360000          |
++----------------+---------+---------+---------------+-----------------+
+6 rows selected (241.583 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205123107_9686e3b5-14e5-4218-ba1a-d5ba8303381f): SELECT app_id, COUNT(*) AS incidents, MAX(errors) AS max_5xx_dans_une_heure
+FROM processed_incident_candidates GROUP BY app_id ORDER BY incidents DESC LIMIT 5
+FROM processed_incident_candidates GROUP BY app_id ORDER BY incidents DESC LIMIT 5
++-----------------+------------+-------------------------+
+|     app_id      | incidents  | max_5xx_dans_une_heure  |
++-----------------+------------+-------------------------+
+| metrics-api     | 43         | 9                       |
+| fraud-detector  | 37         | 9                       |
+| risk-engine     | 35         | 10                      |
+| ticketing-api   | 32         | 9                       |
+| payment-api     | 30         | 8                       |
++-----------------+------------+-------------------------+
+5 rows selected (227.43 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205123454_8b12ce5e-295a-4e4c-8784-4e7c88f8a180): SELECT run_id, rows_in, rows_valid, rows_rejected, rejected_by_reason, warn_sla_flag_mismatch,
+warn_events_before_deploy, incidents, duration_s
+FROM audit_run_summary ORDER BY run_ts DESC LIMIT 1
+warn_events_before_deploy, incidents, duration_s
+FROM audit_run_summary ORDER BY run_ts DESC LIMIT 1
++---------------+----------+-------------+----------------+---------------------+-------------------------+----------------------------+------------+-------------+
+|    run_id     | rows_in  | rows_valid  | rows_rejected  | rejected_by_reason  | warn_sla_flag_mismatch  | warn_events_before_deploy  | incidents  | duration_s  |
++---------------+----------+-------------+----------------+---------------------+-------------------------+----------------------------+------------+-------------+
+| 4b0dc03935b2  | 900000   | 900000      | 0              | {}                  | 0                       | 428554                     | 309        | 195.4       |
++---------------+----------+-------------+----------------+---------------------+-------------------------+----------------------------+------------+-------------+
+1 row selected (19.912 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> Closing: 0: jdbc:hive2://localhost:10000/default;auth=noSasl
+Connecting to jdbc:hive2://localhost:10000/default;auth=noSasl
+Connected to: Apache Hive (version 4.0.1)
+Driver: Hive JDBC (version 2.3.9)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+0: jdbc:hive2://localhost:10000/default> INFO  : Compiling command(queryId=hadoop_20261205123516_1ee94844-0be7-428e-8bfa-5e40bdeb886a): USE dora
+No rows affected (0.076 seconds)
+0: jdbc:hive2://localhost:10000/default> No rows affected (0.003 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205123516_1b230a1f-892b-451b-a5d7-a56ec85d509f): EXPLAIN DEPENDENCY
+SELECT COUNT(*) FROM processed_events WHERE event_date = '2025-12-01' AND is_error
+SELECT COUNT(*) FROM processed_events WHERE event_date = '2025-12-01' AND is_error
++----------------------------------------------------+
+|                      Explain                       |
++----------------------------------------------------+
+| {"input_tables":[{"tablename":"dora@processed_events","tabletype":"EXTERNAL_TABLE"}],"input_partitions":[{"partitionName":"dora@processed_events@event_date=2025-12-01"}]} |
++----------------------------------------------------+
+1 row selected (0.707 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> . . . . . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=hadoop_20261205123516_f8d28f34-1076-4d9a-8e44-03f3ada3dc6b): EXPLAIN DEPENDENCY
+SELECT COUNT(*) FROM processed_events WHERE is_error
+SELECT COUNT(*) FROM processed_events WHERE is_error
++----------------------------------------------------+
+|                      Explain                       |
++----------------------------------------------------+
+| {"input_tables":[{"tablename":"dora@processed_events","tabletype":"EXTERNAL_TABLE"}],"input_partitions":[{"partitionName":"dora@processed_events@event_date=2025-12-01"},{"partitionName":"dora@processed_events@event_date=2025-12-02"},{"partitionName":"dora@processed_events@event_date=2025-12-03"},{"partitionName":"dora@processed_events@event_date=2025-12-04"},{"partitionName":"dora@processed_events@event_date=2025-12-05"},{"partitionName":"dora@processed_events@event_date=2025-12-06"},{"partitionName":"dora@processed_events@event_date=2025-12-07"},{"partitionName":"dora@processed_events@event_date=2025-12-08"},{"partitionName":"dora@processed_events@event_date=2025-12-09"},{"partitionName":"dora@processed_events@event_date=2025-12-10"},{"partitionName":"dora@processed_events@event_date=2025-12-11"},{"partitionName":"dora@processed_events@event_date=2025-12-12"},{"partitionName":"dora@processed_events@event_date=2025-12-13"},{"partitionName":"dora@processed_events@event_date=2025-12-14"},{"partitionName":"dora@processed_events@event_date=2025-12-15"},{"partitionName":"dora@processed_events@event_date=2025-12-16"},{"partitionName":"dora@processed_events@event_date=2025-12-17"},{"partitionName":"dora@processed_events@event_date=2025-12-18"},{"partitionName":"dora@processed_events@event_date=2025-12-19"},{"partitionName":"dora@processed_events@event_date=2025-12-20"},{"partitionName":"dora@processed_events@event_date=2025-12-21"},{"partitionName":"dora@processed_events@event_date=2025-12-22"},{"partitionName":"dora@processed_events@event_date=2025-12-23"},{"partitionName":"dora@processed_events@event_date=2025-12-24"},{"partitionName":"dora@processed_events@event_date=2025-12-25"},{"partitionName":"dora@processed_events@event_date=2025-12-26"},{"partitionName":"dora@processed_events@event_date=2025-12-27"},{"partitionName":"dora@processed_events@event_date=2025-12-28"},{"partitionName":"dora@processed_events@event_date=2025-12-29"},{"partitionName":"dora@processed_events@event_date=2025-12-30"},{"partitionName":"dora@processed_events@event_date=2025-12-31"},{"partitionName":"dora@processed_events@event_date=2026-01-01"},{"partitionName":"dora@processed_events@event_date=2026-01-02"},{"partitionName":"dora@processed_events@event_date=2026-01-03"},{"partitionName":"dora@processed_events@event_date=2026-01-04"},{"partitionName":"dora@processed_events@event_date=2026-01-05"},{"partitionName":"dora@processed_events@event_date=2026-01-06"},{"partitionName":"dora@processed_events@event_date=2026-01-07"},{"partitionName":"dora@processed_events@event_date=2026-01-08"},{"partitionName":"dora@processed_events@event_date=2026-01-09"},{"partitionName":"dora@processed_events@event_date=2026-01-10"},{"partitionName":"dora@processed_events@event_date=2026-01-11"},{"partitionName":"dora@processed_events@event_date=2026-01-12"},{"partitionName":"dora@processed_events@event_date=2026-01-13"},{"partitionName":"dora@processed_events@event_date=2026-01-14"},{"partitionName":"dora@processed_events@event_date=2026-01-15"},{"partitionName":"dora@processed_events@event_date=2026-01-16"},{"partitionName":"dora@processed_events@event_date=2026-01-17"},{"partitionName":"dora@processed_events@event_date=2026-01-18"},{"partitionName":"dora@processed_events@event_date=2026-01-19"},{"partitionName":"dora@processed_events@event_date=2026-01-20"},{"partitionName":"dora@processed_events@event_date=2026-01-21"},{"partitionName":"dora@processed_events@event_date=2026-01-22"},{"partitionName":"dora@processed_events@event_date=2026-01-23"},{"partitionName":"dora@processed_events@event_date=2026-01-24"},{"partitionName":"dora@processed_events@event_date=2026-01-25"},{"partitionName":"dora@processed_events@event_date=2026-01-26"},{"partitionName":"dora@processed_events@event_date=2026-01-27"},{"partitionName":"dora@processed_events@event_date=2026-01-28"},{"partitionName":"dora@processed_events@event_date=2026-01-29"},{"partitionName":"dora@processed_events@event_date=2026-01-30"},{"partitionName":"dora@processed_events@event_date=2026-01-31"},{"partitionName":"dora@processed_events@event_date=2026-02-01"},{"partitionName":"dora@processed_events@event_date=2026-02-02"},{"partitionName":"dora@processed_events@event_date=2026-02-03"},{"partitionName":"dora@processed_events@event_date=2026-02-04"},{"partitionName":"dora@processed_events@event_date=2026-02-05"},{"partitionName":"dora@processed_events@event_date=2026-02-06"},{"partitionName":"dora@processed_events@event_date=2026-02-07"},{"partitionName":"dora@processed_events@event_date=2026-02-08"},{"partitionName":"dora@processed_events@event_date=2026-02-09"},{"partitionName":"dora@processed_events@event_date=2026-02-10"},{"partitionName":"dora@processed_events@event_date=2026-02-11"},{"partitionName":"dora@processed_events@event_date=2026-02-12"},{"partitionName":"dora@processed_events@event_date=2026-02-13"},{"partitionName":"dora@processed_events@event_date=2026-02-14"},{"partitionName":"dora@processed_events@event_date=2026-02-15"},{"partitionName":"dora@processed_events@event_date=2026-02-16"},{"partitionName":"dora@processed_events@event_date=2026-02-17"},{"partitionName":"dora@processed_events@event_date=2026-02-18"},{"partitionName":"dora@processed_events@event_date=2026-02-19"},{"partitionName":"dora@processed_events@event_date=2026-02-20"},{"partitionName":"dora@processed_events@event_date=2026-02-21"},{"partitionName":"dora@processed_events@event_date=2026-02-22"},{"partitionName":"dora@processed_events@event_date=2026-02-23"},{"partitionName":"dora@processed_events@event_date=2026-02-24"},{"partitionName":"dora@processed_events@event_date=2026-02-25"},{"partitionName":"dora@processed_events@event_date=2026-02-26"},{"partitionName":"dora@processed_events@event_date=2026-02-27"},{"partitionName":"dora@processed_events@event_date=2026-02-28"}]} |
++----------------------------------------------------+
+1 row selected (0.145 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> INFO  : Compiling command(queryId=hadoop_20261205123517_cc70de90-140c-4956-aab3-a9d8c4bbc4cd): SELECT COUNT(*) AS erreurs_un_jour FROM processed_events WHERE event_date = '2025-12-01' AND is_error
++------------------+
+| erreurs_un_jour  |
++------------------+
+| 798              |
++------------------+
+1 row selected (18.249 seconds)
+0: jdbc:hive2://localhost:10000/default> INFO  : Compiling command(queryId=hadoop_20261205123535_88186fd5-8513-4e74-a734-9ee2f280cb46): SELECT COUNT(*) AS erreurs_90_jours FROM processed_events WHERE is_error
++-------------------+
+| erreurs_90_jours  |
++-------------------+
+| 71619             |
++-------------------+
+1 row selected (218.017 seconds)
+0: jdbc:hive2://localhost:10000/default> 0: jdbc:hive2://localhost:10000/default> Closing: 0: jdbc:hive2://localhost:10000/default;auth=noSasl
