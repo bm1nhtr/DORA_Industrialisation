@@ -1,0 +1,9 @@
+/user/hadoop/dora/raw/application_logs : 293.5 M
+/user/hadoop/dora/reference : 6.1 K
+/user/hadoop/dora/processed/events : 75.0 M
+/user/hadoop/dora/processed/daily_app_metrics : 300.0 K
+/user/hadoop/dora/processed/daily_team_metrics : 237.7 K
+/user/hadoop/dora/processed/incident_candidates : 201.4 K
+/user/hadoop/dora/audit/rejected_logs : 0 
+/user/hadoop/dora/audit/run_summary : 8.8 K
+873731 /user/hadoop/dora/processed/events/event_date=2026-02-28/part-00000-b8e54e5f-488e-421d-89dd-28dc0aabfbf7.c000.snappy.parquet
