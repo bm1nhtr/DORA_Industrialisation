@@ -1,2 +1,9 @@
 Self.md
+__pycache__/
+*.pyc
+# le zip du rendu se reconstruit
+*.zip
+# système
+.DS_Store
+Thumbs.db
 
