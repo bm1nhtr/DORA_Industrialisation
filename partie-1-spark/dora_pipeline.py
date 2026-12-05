@@ -71,7 +71,7 @@ rules = [
     F.when(F.col("event_ts").isNull(), "event_ts_invalide"),
     F.when(F.col("app_id").isNull() | (F.trim("app_id") == ""), "app_id_manquant"),
     F.when(F.col("_app_known").isNull(), "app_id_inconnu"),
-    F.when(~F.col("severity").isin("INFO", "WARN", "ERROR"), "severity_invalide"),
+    F.when(~F.trim(F.coalesce(F.col("severity"), F.lit(""))).isin("INFO", "WARN", "ERROR"), "severity_invalide"),
     F.when(F.col("status_code").isNull() | ~F.col("status_code").between(100, 599), "status_code_invalide"),
     F.when(F.col("response_time_ms").isNull() | (F.col("response_time_ms") < 0), "response_time_invalide"),
     F.when(F.col("event_date").isNull() | (F.col("event_date_s") != F.col("path_date")), "date_differente_du_chemin"),

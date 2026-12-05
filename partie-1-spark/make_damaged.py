@@ -20,6 +20,7 @@ damaged = [
     bad(2, app_id=""),                      # app_id_manquant
     bad(3, app_id="app-fantome"),           # app_id_inconnu
     bad(4, severity="FATAL"),               # severity_invalide
+    bad(9, severity=""),                    # severity_invalide (cellule vide)
     bad(5, status_code="999"),              # status_code_invalide
     bad(6, response_time_ms="-5"),          # response_time_invalide
     bad(7, event_date="2025-11-30"),        # date_differente_du_chemin
@@ -28,4 +29,4 @@ damaged = [
 w = csv.writer(open(sys.argv[2], "w", encoding="utf-8", newline=""))
 w.writerow(head)
 w.writerows(data + damaged)
-print(len(data + damaged), "lignes, 9 défauts, attendu 9 rejets sur", len(data + damaged))
+print(len(data + damaged), "lignes, 10 défauts, attendu 10 rejets sur", len(data + damaged))
