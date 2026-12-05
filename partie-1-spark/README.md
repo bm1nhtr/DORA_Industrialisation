@@ -27,26 +27,6 @@ Fichiers : `partie-1-spark/dora_pipeline.py` (job principal), `make_damaged.py` 
         └── audit-run-summary.txt        copie de la ligne RUN_SUMMARY
 ```
 
-## Arborescence HDFS
-
-Après le chargement et un passage du pipeline, HDFS contient ceci sous `/user/hadoop/dora`. Spark lit `raw/` et `reference/`. Il écrit `processed/` et `audit/`. Il ne modifie pas les logs d'origine.
-
-```text
-/user/hadoop/dora/
-├── raw/application_logs/                 293,5 Mo    90 CSV, un dossier par jour (year=/month=/day=)
-├── reference/                              6,1 Ko    6 CSV (applications, équipes, budgets, services, SLA, déploiements)
-├── processed/
-│   ├── events/                            75,0 Mo    Parquet, un fichier par event_date
-│   ├── daily_app_metrics/                300,0 Ko
-│   ├── daily_team_metrics/               237,7 Ko
-│   └── incident_candidates/              201,4 Ko    309 heures retenues
-└── audit/
-    ├── rejected_logs/                          0    aucune ligne rejetée sur le jeu fourni
-    └── run_summary/                        8,8 Ko    une ligne de synthèse par exécution
-```
-
-Les tailles viennent de `resultats/arborescence-hdfs.txt`. La ligne `RUN_SUMMARY` du même passage est recopiée dans `resultats/audit-run-summary.txt`.
-
 ## Quick start
 
 Un seul passage : déposer les données, copier le job, le lancer. Le terminal affiche `RUN_SUMMARY` au bout d'environ trois minutes. Les nombres attendus sont `rows_in` 900000, `rows_rejected` 0, `incidents` 309.
