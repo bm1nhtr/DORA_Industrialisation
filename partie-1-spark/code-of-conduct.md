@@ -74,13 +74,15 @@ Soit 900 000 événements sur 90 jours. C'est le jeu lu par le job de cette part
 
 `raw/` et `reference/` viennent de l'enseignant. Au départ ils sont sur le disque Windows, pas encore sur HDFS. Les déposer sur HDFS se fait avec `hdfs dfs -put`, avant Spark. Le job Spark ne copie pas les fichiers. Il lit seulement `/user/hadoop/dora/raw` et `/user/hadoop/dora/reference`.
 
+Le sujet demande `/user/<identifiant>/datalake`. Sur ce Docker, `<identifiant>` est `hadoop`, donc `/user/hadoop` est le préfixe attendu. Le pipeline utilise `dora` à la place de `datalake` : les données sont sous `/user/hadoop/dora`.
+
 Après la lecture, le job calcule et écrit dans `processed/` : les logs enrichis du nom d'application et du délai SLA, les indicateurs par jour pour chaque application, les indicateurs par jour pour chaque équipe, et 309 heures considérées comme des incidents.
 
 `audit/` contient deux choses. Une ligne qui viole l'une des neuf règles (identifiant manquant, date fausse, application inconnue, …) va dans `audit/rejected_logs`. Sur les données fournies par l'enseignant, ce nombre vaut 0. Une ligne de synthèse de l'exécution va dans `audit/run_summary` : combien de lignes ont été lues, combien ont été rejetées, combien d'incidents.
 
 Une ligne lente, ou une ligne `ERROR` sans code d'erreur, reste une ligne valide. Elle reste dans `processed/`. Le job se contente de compter ces lignes et d'écrire le nombre dans la synthèse. Il ne les envoie pas dans `rejected_logs`.
 
-La section suivante lance le job sur les 900 000 lignes. La section d'après rejoue le même job sur un fichier de 49 lignes, dans un autre dossier HDFS. Les logs d'origine restent en place.
+La section suivante lance le job sur les 900 000 lignes. La section d'après rejoue le même job sur un fichier de 50 lignes, dans un autre dossier HDFS. Les logs d'origine restent en place.
 
 ## Lancer le pipeline
 
@@ -196,17 +198,17 @@ L'horloge du conteneur est UTC. `run_ts` dans `RUN_SUMMARY` est écrit avec cett
 
 ## Essai sur dora_test
 
-Ce second lancement laisse `/user/hadoop/dora` intact. Le fichier de 49 lignes va dans `/user/hadoop/dora_test`, et le même job lit ce chemin.
+Ce second lancement laisse `/user/hadoop/dora` intact. Le fichier de 50 lignes va dans `/user/hadoop/dora_test`, et le même job lit ce chemin.
 
-### 1. Créer le fichier de 49 lignes
+### 1. Créer le fichier de 50 lignes
 
-`make_damaged.py` lit une journée de logs réels, garde 40 lignes saines, ajoute 9 lignes abîmées, et écrit un nouveau fichier.
+`make_damaged.py` lit une journée de logs réels, garde 40 lignes saines, ajoute 10 lignes abîmées, et écrit un nouveau fichier. Parmi ces 10 lignes, une a `severity` vide et une autre a `severity` à `FATAL`.
 
 ```powershell
 python "<dossier-du-depot>\partie-1-spark\make_damaged.py" "c:\Users\minhm\OneDrive - Efrei\S7_BigdataFrameWork\big-data\tp\08-dora-industrialisation\datalake\raw\application_logs\year=2025\month=12\day=01\application_logs.csv" "$env:TEMP\damaged.csv"
 ```
 
-Le terminal affiche `49 lignes, 9 défauts`.
+Le terminal affiche `50 lignes, 10 défauts, attendu 10 rejets sur 50`.
 
 ### 2. Copier ce fichier dans le conteneur
 
@@ -240,10 +242,10 @@ Le script est celui de l'étape 4 du pipeline. Seul le chemin final change : `/u
 docker exec tp-hadoop bash -lc "cd /tmp/dora && spark-submit --master yarn --deploy-mode client --num-executors 1 --executor-memory 512m --driver-memory 768m partie-1-spark/dora_pipeline.py /user/hadoop/dora_test"
 ```
 
-Sur 49 lignes, le job dure environ une minute. La ligne `RUN_SUMMARY` porte `rows_in` 49, `rows_valid` 40, `rows_rejected` 9. `rejected_by_reason` contient les neuf noms, chacun pour une ligne.
+Sur 50 lignes, le job dure environ une minute. La ligne `RUN_SUMMARY` porte `rows_in` 50, `rows_valid` 40, `rows_rejected` 10. Dans `rejected_by_reason`, `event_id_en_double` vaut 2 et `severity_invalide` vaut 1. Les sept autres raisons valent 1.
 
 ```text
-RUN_SUMMARY {"run_id": "0cba14fbd6cd", "base": "/user/hadoop/dora_test", "input_files": 1, "rows_in": 49, "rows_valid": 40, "rows_rejected": 9, "rejected_by_reason": "{\"app_id_inconnu\": 1, \"app_id_manquant\": 1, \"date_differente_du_chemin\": 1, \"event_id_en_double\": 1, \"event_id_manquant\": 1, \"event_ts_invalide\": 1, \"response_time_invalide\": 1, \"severity_invalide\": 1, \"status_code_invalide\": 1}", "warn_sla_flag_mismatch": 0, "warn_events_before_deploy": 40, "info_error_without_code": 3, "incidents": 0, "min_5xx": 5, "min_error_rate": 0.2, "duration_s": 16.6, "run_ts": "2026-12-05 16:59:23", "run_date": "2026-12-05"}
+RUN_SUMMARY {"run_id": "00b931135ce1", "base": "/user/hadoop/dora_test", "input_files": 1, "rows_in": 50, "rows_valid": 40, "rows_rejected": 10, "rejected_by_reason": "{\"app_id_inconnu\": 1, \"app_id_manquant\": 1, \"date_differente_du_chemin\": 1, \"event_id_en_double\": 2, \"event_id_manquant\": 1, \"event_ts_invalide\": 1, \"response_time_invalide\": 1, \"severity_invalide\": 1, \"status_code_invalide\": 1}", "warn_sla_flag_mismatch": 0, "warn_events_before_deploy": 40, "info_error_without_code": 3, "incidents": 0, "min_5xx": 5, "min_error_rate": 0.2, "duration_s": 16.0, "run_ts": "2026-12-05 19:03:27", "run_date": "2026-12-05"}
 ```
 
 Pour revoir ce résultat plus tard, le conteneur `healthy` suffit. Le chemin à ouvrir sur http://localhost:9870 est `/user/hadoop/dora_test`. Le jeu complet reste sous `/user/hadoop/dora`.
