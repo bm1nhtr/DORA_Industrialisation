@@ -8,18 +8,27 @@ Fichiers : `01_tables.hql` (13 tables), `02_requetes.hql` (6 analyses), `03_elag
 
 ## Démarrage rapide
 
-Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop` et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` et `audit` existent dans HDFS). Dans Git Bash, depuis ce dossier `partie-2-hive/` :
+Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` et `audit` existent dans HDFS). Les commandes sont pour PowerShell. `<dossier-du-depot>` est la racine de ce dépôt, celle qui contient `partie-2-hive/`.
 
-```bash
-export MSYS_NO_PATHCONV=1
-docker start tp-hadoop                       # puis attendre que HDFS réponde (2 minutes environ)
-docker exec tp-hadoop bash -lc 'rm -rf /tmp/dora/partie-2-hive && mkdir -p /tmp/dora/partie-2-hive'
+```powershell
+cd "<dossier-du-depot>\partie-2-hive"
+docker start tp-hadoop
+docker exec tp-hadoop bash -lc "until nc -z localhost 10000; do sleep 2; done; echo HIVE_OPEN"
+docker exec tp-hadoop bash -lc "rm -rf /tmp/dora/partie-2-hive && mkdir -p /tmp/dora/partie-2-hive"
 docker cp . tp-hadoop:/tmp/dora/partie-2-hive/
-docker exec tp-hadoop bash -lc 'cd /tmp/dora && beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop -f partie-2-hive/01_tables.hql'
-docker exec tp-hadoop bash -lc 'beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop --silent=true --outputformat=tsv2 -e "USE dora; SHOW TABLES;"'
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop -f partie-2-hive/01_tables.hql"
+docker exec tp-hadoop bash -lc "beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW TABLES;'"
 ```
 
-Le dernier appel doit lister les 13 tables de la base `dora`. Pour la suite, remplacer `01_tables.hql` par `02_requetes.hql` (6 analyses), `03_elagage.hql` (1 partition lue contre 90) ou `04_analyse.hql` (8 requêtes). Chaque agrégation sur 90 partitions prend environ 4 minutes. `incidents_hasard.py` se lance dans le conteneur avec `python3 partie-2-hive/incidents_hasard.py /tmp/datalake`.
+`docker start` démarre le conteneur s'il est arrêté. La commande suivante attend HiveServer2 et affiche `HIVE_OPEN`. `10000` est le port de Hive. On copie les scripts ensuite. Le `rm` ne retire que cette copie dans le conteneur. `01_tables.hql` recrée les tables externes : les fichiers HDFS de la partie 1 restent en place.
+
+Le dernier appel doit lister les 13 tables de la base `dora`. Pour la suite, la même commande `beeline` avec `02_requetes.hql` (6 analyses), `03_elagage.hql` (1 partition lue contre 90) ou `04_analyse.hql` (8 requêtes). Chaque agrégation sur 90 partitions prend environ 4 minutes.
+
+```powershell
+docker exec tp-hadoop bash -lc "cd /tmp/dora && python3 partie-2-hive/incidents_hasard.py /tmp/datalake"
+```
+
+`incidents_hasard.py` lit les CSV déposés dans le conteneur par la partie 1, sous `/tmp/datalake`.
 
 ## Arborescence
 
@@ -111,178 +120,152 @@ Les images 01 à 04 sont des captures du navigateur. Les images 05 à 23 reprenn
 
 Captures du navigateur sur le conteneur local
 
-<details>
-<summary>HDFS : partitions du brut</summary>
+HDFS : partitions du brut
 
 ![HDFS : partitions du brut](screenshots/01-hdfs-raw-partitions.png)
 
-</details>
 
-<details>
-<summary>HDFS : les 90 dossiers de processed/events</summary>
+
+HDFS : les 90 dossiers de processed/events
 
 ![HDFS : les 90 dossiers de processed/events](screenshots/02-hdfs-processed-partitions.png)
 
-</details>
 
-<details>
-<summary>HiveServer2 : requêtes exécutées et leurs durées</summary>
+
+HiveServer2 : requêtes exécutées et leurs durées
 
 ![HiveServer2 : requêtes exécutées et leurs durées](screenshots/03-hiveserver2-accueil.png)
 
-</details>
 
-<details>
-<summary>YARN : jobs MapReduce lancés par Hive</summary>
+
+YARN : jobs MapReduce lancés par Hive
 
 ![YARN : jobs MapReduce lancés par Hive](screenshots/04-yarn-jobs-hive.png)
 
-</details>
+
 
 ### Tables et partitions
 
-<details>
-<summary>Les 13 tables externes</summary>
+Les 13 tables externes
 
 ![Les 13 tables externes](screenshots/05-tables-hive.png)
 
-</details>
 
-<details>
-<summary>Contrôle des volumes</summary>
+
+Contrôle des volumes
 
 ![Contrôle des volumes](screenshots/06-comptages.png)
 
-</details>
 
-<details>
-<summary>90 partitions Hive pour 90 dossiers HDFS</summary>
+
+90 partitions Hive pour 90 dossiers HDFS
 
 ![90 partitions Hive pour 90 dossiers HDFS](screenshots/07-partitions-hive-hdfs.png)
 
-</details>
+
 
 ### Requêtes d'analyse
 
-<details>
-<summary>Q1 : volume d'événements par jour</summary>
+Q1 : volume d'événements par jour
 
 ![Q1 : volume d'événements par jour](screenshots/08-requete-q1.png)
 
-</details>
 
-<details>
-<summary>Q2 : applications les plus en erreur</summary>
+
+Q2 : applications les plus en erreur
 
 ![Q2 : applications les plus en erreur](screenshots/09-requete-q2.png)
 
-</details>
 
-<details>
-<summary>Q3 : dépassements de SLA</summary>
+
+Q3 : dépassements de SLA
 
 ![Q3 : dépassements de SLA](screenshots/10-requete-q3.png)
 
-</details>
 
-<details>
-<summary>Q4 : indicateurs par équipe</summary>
+
+Q4 : indicateurs par équipe
 
 ![Q4 : indicateurs par équipe](screenshots/11-requete-q4.png)
 
-</details>
 
-<details>
-<summary>Q5 : incidents par application</summary>
+
+Q5 : incidents par application
 
 ![Q5 : incidents par application](screenshots/12-requete-q5.png)
 
-</details>
 
-<details>
-<summary>Q6 : dernier résumé d'exécution</summary>
+
+Q6 : dernier résumé d'exécution
 
 ![Q6 : dernier résumé d'exécution](screenshots/13-requete-q6.png)
 
-</details>
+
 
 ### Élagage de partitions
 
-<details>
-<summary>Partitions lues avec et sans filtre</summary>
+Partitions lues avec et sans filtre
 
 ![Partitions lues avec et sans filtre](screenshots/14-elagage-partitions-lues.png)
 
-</details>
 
-<details>
-<summary>Durées avec et sans filtre</summary>
+
+Durées avec et sans filtre
 
 ![Durées avec et sans filtre](screenshots/14b-elagage-durees.png)
 
-</details>
+
 
 ### Chiffres de analyse.md
 
-<details>
-<summary>A1 : erreurs et SLA par mois</summary>
+A1 : erreurs et SLA par mois
 
 ![A1 : erreurs et SLA par mois](screenshots/15-analyse-a1.png)
 
-</details>
 
-<details>
-<summary>A2 : codes d'erreur</summary>
+
+A2 : codes d'erreur
 
 ![A2 : codes d'erreur](screenshots/16-analyse-a2.png)
 
-</details>
 
-<details>
-<summary>A3 : temps de réponse par application</summary>
+
+A3 : temps de réponse par application
 
 ![A3 : temps de réponse par application](screenshots/17-analyse-a3.png)
 
-</details>
 
-<details>
-<summary>A4 : taux par équipe</summary>
+
+A4 : taux par équipe
 
 ![A4 : taux par équipe](screenshots/18-analyse-a4.png)
 
-</details>
 
-<details>
-<summary>A5 : incidents par heure</summary>
+
+A5 : incidents par heure
 
 ![A5 : incidents par heure](screenshots/19-analyse-a5.png)
 
-</details>
 
-<details>
-<summary>A6 : incidents par mois</summary>
+
+A6 : incidents par mois
 
 ![A6 : incidents par mois](screenshots/20-analyse-a6.png)
 
-</details>
 
-<details>
-<summary>A7 : jours les plus chargés</summary>
+
+A7 : jours les plus chargés
 
 ![A7 : jours les plus chargés](screenshots/21-analyse-a7.png)
 
-</details>
 
-<details>
-<summary>A8 : incidents par application</summary>
+
+A8 : incidents par application
 
 ![A8 : incidents par application](screenshots/22-analyse-a8.png)
 
-</details>
 
-<details>
-<summary>Incidents observés et attendus par hasard</summary>
+
+Incidents observés et attendus par hasard
 
 ![Incidents observés et attendus par hasard](screenshots/23-incidents-hasard.png)
-
-</details>
