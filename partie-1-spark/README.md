@@ -45,15 +45,14 @@ docker start tp-hadoop
 docker inspect tp-hadoop --format "health={{.State.Health.Status}} restarts={{.RestartCount}}"
 ```
 
-Répéter la deuxième commande jusqu'à lire `healthy`. Le statut reste `starting` environ deux minutes.
-
-S'il reste `starting` après un arrêt puis un redémarrage :
+Répéter la deuxième commande jusqu'à ce que `restarts` ne change plus. Cette partie a besoin de HDFS et de YARN. Le statut `health` décrit l'image entière. On passe à l'étape 2 quand le safe mode est quitté et que la commande suivante affiche `PART1_PORTS_OPEN`.
 
 ```powershell
-docker exec tp-hadoop bash -lc "hdfs dfsadmin -safemode leave"
+docker exec tp-hadoop bash -lc "until hdfs dfsadmin -safemode get; do sleep 2; done; hdfs dfsadmin -safemode leave"
+docker exec tp-hadoop bash -lc "nc -z localhost 9000 && nc -z localhost 9870 && nc -z localhost 8088 && echo PART1_PORTS_OPEN"
 ```
 
-Relancer `docker inspect` et attendre `healthy`.
+La première commande attend le NameNode, puis quitte le safe mode. `9000` est le NameNode, `9870` sa page web, `8088` la page YARN.
 
 ### 2. Déposer raw et reference sur HDFS
 
@@ -85,13 +84,16 @@ Le job lit `/user/hadoop/dora/raw` et `/user/hadoop/dora/reference`, puis écrit
 
 ## Vérifier sur les ports locaux
 
-Ouvrir ces pages dans le navigateur. Les trois lisent le conteneur Docker de la machine.
+Ouvrir ces pages dans le navigateur. Elles lisent le conteneur Docker de la machine.
 
 | Port | Page | Quand l'ouvrir |
 |---|---|---|
-| http://localhost:8088 | YARN, jobs en cours | juste après `spark-submit`. Cliquer sur `dora_pipeline`. |
+| http://localhost:8088 | YARN, jobs depuis le dernier démarrage du ResourceManager | juste après `spark-submit`. Cliquer sur `dora_pipeline`. |
+| http://localhost:18080 | Spark History Server, jobs déjà terminés | pour revoir un job après un redémarrage du conteneur. |
 | http://localhost:4040 | détail Spark de ce job | pendant le calcul. La page se ferme quand le job se termine. |
 | http://localhost:9870 | NameNode, fichiers HDFS | après la ligne `RUN_SUMMARY`, pour voir ce qui a été écrit. |
+
+La page `8088` ne garde la liste qu'en mémoire. Au redémarrage du conteneur, le ResourceManager repart à vide et la liste est vide. Les Parquet écrits restent sur HDFS. Les jobs Spark passés se rouvrent sur `18080`.
 
 Sur le NameNode : **Utilities**, puis **Browse the file system**, chemin :
 
@@ -103,7 +105,7 @@ Sur le NameNode : **Utilities**, puis **Browse the file system**, chemin :
 
 Pour un jour de logs bruts : `raw`, puis `application_logs`, `year=2025`, `month=12`, `day=01`.
 
-L'heure du conteneur est UTC, donc `run_ts` dans `RUN_SUMMARY` est en UTC. Les pages `9870` et `8088` s'ouvrent sur Windows (`+01:00`) et affichent une heure de plus. `16:17:52` dans le terminal et `17:17` sur la page sont le même instant.
+L'heure du conteneur est UTC, donc `run_ts` dans `RUN_SUMMARY` est en UTC. Les pages `9870`, `8088` et `18080` s'ouvrent sur Windows (`+01:00`) et affichent une heure de plus. `16:17:52` dans le terminal et `17:17` sur la page sont le même instant.
 
 ## Les zones HDFS
 
