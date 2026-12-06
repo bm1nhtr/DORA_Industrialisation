@@ -6,6 +6,39 @@ Expose `raw`, les référentiels et les résultats de Spark en tables externes, 
 
 Fichiers : `01_tables.hql` (13 tables), `02_requetes.hql` (6 analyses), `03_elagage.hql` (filtre contre pas de filtre), `04_analyse.hql` (8 requêtes qui donnent les chiffres de [`analyse.md`](analyse.md)), `incidents_hasard.py` (incidents attendus par hasard, bibliothèque standard), `resultats/`.
 
+## Démarrage rapide
+
+Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop` et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` et `audit` existent dans HDFS). Dans Git Bash, depuis ce dossier `partie-2-hive/` :
+
+```bash
+export MSYS_NO_PATHCONV=1
+docker start tp-hadoop                       # puis attendre que HDFS réponde (2 minutes environ)
+docker exec tp-hadoop bash -lc 'rm -rf /tmp/dora/partie-2-hive && mkdir -p /tmp/dora/partie-2-hive'
+docker cp . tp-hadoop:/tmp/dora/partie-2-hive/
+docker exec tp-hadoop bash -lc 'cd /tmp/dora && beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop -f partie-2-hive/01_tables.hql'
+docker exec tp-hadoop bash -lc 'beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop --silent=true --outputformat=tsv2 -e "USE dora; SHOW TABLES;"'
+```
+
+Le dernier appel doit lister les 13 tables de la base `dora`. Pour la suite, remplacer `01_tables.hql` par `02_requetes.hql` (6 analyses), `03_elagage.hql` (1 partition lue contre 90) ou `04_analyse.hql` (8 requêtes). Chaque agrégation sur 90 partitions prend environ 4 minutes. `incidents_hasard.py` se lance dans le conteneur avec `python3 partie-2-hive/incidents_hasard.py /tmp/datalake`.
+
+## Arborescence
+
+```text
+partie-2-hive/
+├── README.md                explication, commandes, captures
+├── analyse.md               indicateurs observés et interprétation
+├── 01_tables.hql            13 tables externes (raw, 6 référentiels, 4 processed, 2 audit)
+├── 02_requetes.hql          6 requêtes de l'énoncé (Q1 à Q6)
+├── 03_elagage.hql           preuve de l'élagage des partitions
+├── 04_analyse.hql           8 requêtes qui donnent les chiffres de analyse.md
+├── incidents_hasard.py      incidents attendus par hasard (bibliothèque standard)
+├── resultats/
+│   ├── hive-requetes.txt    sorties de 02_requetes.hql et 03_elagage.hql
+│   ├── hive-analyse.txt     sorties de 04_analyse.hql
+│   └── incidents-hasard.txt sortie de incidents_hasard.py
+└── screenshots/             24 captures des étapes (01 à 23, plus 14b)
+```
+
 ## Hive
 
 - Tables **externes** : supprimer une table ne supprime pas les fichiers HDFS.
