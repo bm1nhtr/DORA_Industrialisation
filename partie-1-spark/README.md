@@ -212,3 +212,5 @@ docker exec tp-hadoop bash -lc "cd /tmp/dora && spark-submit --master yarn --dep
 ```
 
 Sur ce jeu, `severity_invalide` doit compter 2 et `event_id_en_double` doit compter 1. La cellule vide est rejetée avant le contrôle de doublon. Un essai précédent comptait le doublon aussi sur les lignes déjà cassées : une ligne abîmée qui partageait un `event_id` avec une ligne saine faisait rejeter la ligne saine. Le rang de doublon ne se calcule plus que parmi les lignes déjà valides.
+
+Si une commande bloque, `code-of-conduct.md` reprend le même enchaînement, avec les captures et le détail de chaque étape.
