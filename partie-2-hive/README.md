@@ -8,18 +8,48 @@ Fichiers : `01_tables.hql` (13 tables), `02_requetes.hql` (6 analyses), `03_elag
 
 ## Démarrage rapide
 
-Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop` et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` et `audit` existent dans HDFS). Dans Git Bash, depuis ce dossier `partie-2-hive/` :
+Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` et `audit` existent dans HDFS). Les commandes sont pour **PowerShell**. `<dossier-du-depot>` est la racine de ce dépôt, celle qui contient `partie-2-hive/`.
 
-```bash
-export MSYS_NO_PATHCONV=1
-docker start tp-hadoop                       # puis attendre que HDFS réponde (2 minutes environ)
-docker exec tp-hadoop bash -lc 'rm -rf /tmp/dora/partie-2-hive && mkdir -p /tmp/dora/partie-2-hive'
-docker cp . tp-hadoop:/tmp/dora/partie-2-hive/
-docker exec tp-hadoop bash -lc 'cd /tmp/dora && beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop -f partie-2-hive/01_tables.hql'
-docker exec tp-hadoop bash -lc 'beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop --silent=true --outputformat=tsv2 -e "USE dora; SHOW TABLES;"'
+```powershell
+cd "<dossier-du-depot>"
+docker start tp-hadoop
+docker exec tp-hadoop bash -lc "until nc -z localhost 10000; do sleep 2; done; echo HIVE_OPEN"
+docker exec tp-hadoop bash -lc "rm -rf /tmp/dora/partie-2-hive && mkdir -p /tmp/dora/partie-2-hive"
+docker cp .\partie-2-hive\. tp-hadoop:/tmp/dora/partie-2-hive/
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop -f partie-2-hive/01_tables.hql"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW TABLES;'"
+(docker exec tp-hadoop bash -lc "hdfs dfs -ls /user/hadoop/dora/processed/events" | Select-String "event_date=").Count
+(docker exec tp-hadoop bash -lc "beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW PARTITIONS processed_events;'" | Select-String "event_date=").Count
+docker exec tp-hadoop bash -lc "cd /tmp/dora && python3 partie-2-hive/incidents_hasard.py /tmp/datalake"
 ```
 
-Le dernier appel doit lister les 13 tables de la base `dora`. Pour la suite, remplacer `01_tables.hql` par `02_requetes.hql` (6 analyses), `03_elagage.hql` (1 partition lue contre 90) ou `04_analyse.hql` (8 requêtes). Chaque agrégation sur 90 partitions prend environ 4 minutes. `incidents_hasard.py` se lance dans le conteneur avec `python3 partie-2-hive/incidents_hasard.py /tmp/datalake`.
+Ce bloc dure environ 1 minute après le démarrage du conteneur. Il doit afficher `HIVE_OPEN`, les 13 tables de la base `dora`, `90` puis `90` (partitions HDFS et Hive), et `total : observés 309, attendus 359.7`. `docker start` démarre le conteneur s'il est arrêté, puis la deuxième commande attend HiveServer2 (port 10000). Si HDFS reste bloqué en safe mode après le démarrage, la partie 1 donne la commande de sortie (étape 1 du démarrage rapide). `01_tables.hql` recrée les tables externes, les fichiers HDFS de la partie 1 restent en place. Ce sont les commandes des sections plus bas, sans leur explication.
+
+Les requêtes d'analyse sont longues, mais leurs sorties sont déjà enregistrées dans `resultats/`. Pour les lire tout de suite, sans lancer Hive :
+
+```powershell
+Get-Content .\partie-2-hive\resultats\incidents-hasard.txt -Encoding UTF8
+Get-Content .\partie-2-hive\resultats\hive-analyse.txt -Encoding UTF8
+Get-Content .\partie-2-hive\resultats\hive-requetes.txt -Encoding UTF8
+```
+
+`incidents-hasard.txt` fait 42 lignes (incidents observés et attendus), `hive-analyse.txt` 130 lignes (sorties de `04_analyse.hql`) et `hive-requetes.txt` 989 lignes (sorties de `02_requetes.hql` et `03_elagage.hql`, dont la liste des 90 partitions). Les mêmes sorties, mises en page, sont dans les captures `screenshots/05` à `23`. Pour relancer les requêtes, depuis le même dossier :
+
+```powershell
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat; SELECT COUNT(*) FROM raw_application_logs; SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events; SELECT COUNT(*) FROM processed_incident_candidates;'"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/02_requetes.hql"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/03_elagage.hql"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/04_analyse.hql"
+```
+
+| Commande                        | Durée                                                                       | Résultat attendu          |
+| ------------------------------- | --------------------------------------------------------------------------- | ------------------------- |
+| Comptage avec `HiveInputFormat` | plusieurs minutes, non mesuré (environ 4 min par requête sur 90 partitions) | 900 000, 900 000, 309     |
+| `02_requetes.hql`               | environ 20 min (Q1 à Q5 entre 229 et 243 s chacune, Q6 24 s)                | 6 tableaux                |
+| `03_elagage.hql`                | environ 4 min (240 s mesuré)                                                | 1 partition lue contre 90 |
+| `04_analyse.hql`                | de 5 à 30 min, non mesuré en entier (A1 seule dure 232 s)                   | 8 tableaux                |
+
+Ces durées sont normales ici, les requêtes sont correctes. Une requête qui lit les 90 partitions dure environ 4 minutes, la même requête sur 1 partition environ 20 s. Le temps suit donc le nombre de partitions lues, et le volume (75 Mo en Parquet, 900 000 lignes) joue peu. Hive tourne sur MapReduce (le journal affiche "Hive-on-MR is deprecated"), avec 2 Go de mémoire pour YARN dans un seul conteneur Docker. Chaque partition lancerait sa propre tâche MapReduce, et chaque tâche aurait un coût de démarrage fixe. Cette explication est une hypothèse à partir du journal, elle n'a pas été isolée par une mesure. Hive sert à l'analyse différée. Les réponses immédiates passent par HBase.
 
 ## Arborescence
 
@@ -50,239 +80,214 @@ partie-2-hive/
 
 ## Hive : tables externes et requêtes
 
-```bash
-docker cp partie-2-hive tp-hadoop:/tmp/dora/partie-2-hive
-beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop -f partie-2-hive/01_tables.hql
+```powershell
+cd "<dossier-du-depot>"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop -f partie-2-hive/01_tables.hql"
 ```
 
 Crée la base `dora` et 13 tables externes (1 brute, 6 référentiels, 4 de `processed`, 2 d'audit), avec `MSCK REPAIR TABLE` pour retrouver les partitions. L'utilisateur est `hadoop` et pas `root` : avec `root`, Hive refuse l'accès à `/tmp/hadoop-yarn` ("Permission denied ... access=EXECUTE").
 
-```bash
-beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop --silent=true --outputformat=tsv2 \
-  -e "USE dora; SHOW TABLES;"
+```powershell
+cd "<dossier-du-depot>"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW TABLES;'"
 ```
 
 Liste les tables pour vérifier qu'elles existent toutes.
 
-```bash
-beeline ... -e "USE dora; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat;
-  SELECT COUNT(*) FROM raw_application_logs;
-  SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events;
-  SELECT COUNT(*) FROM processed_incident_candidates;"
+```powershell
+cd "<dossier-du-depot>"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat; SELECT COUNT(*) FROM raw_application_logs; SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events; SELECT COUNT(*) FROM processed_incident_candidates;'"
 ```
 
-Compte les lignes. Le réglage `HiveInputFormat` évite que l'en-tête CSV soit mal ignoré quand Hive regroupe plusieurs fichiers (correctif du TP 6). Résultats : 900 000 en brut, 900 000 en `processed`, 309 incidents, dates du 2025-12-01 au 2026-02-28.
+Compte les lignes. Le réglage `HiveInputFormat` évite que l'en-tête CSV soit mal ignoré quand Hive regroupe plusieurs fichiers. Résultats : 900 000 en brut, 900 000 en `processed`, 309 incidents, dates du 2025-12-01 au 2026-02-28.
 
-```bash
-beeline ... -e "USE dora; SHOW PARTITIONS processed_events;" | grep -c event_date=
-hdfs dfs -ls /user/hadoop/dora/processed/events | grep -c event_date=
+```powershell
+cd "<dossier-du-depot>"
+(docker exec tp-hadoop bash -lc "hdfs dfs -ls /user/hadoop/dora/processed/events" | Select-String "event_date=").Count
+(docker exec tp-hadoop bash -lc "beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW PARTITIONS processed_events;'" | Select-String "event_date=").Count
 ```
 
 Compare les partitions Hive et les dossiers HDFS. Résultat : 90 et 90.
 
-```bash
-beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop --outputformat=table -f partie-2-hive/02_requetes.hql
-beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop --outputformat=table -f partie-2-hive/03_elagage.hql
+```powershell
+cd "<dossier-du-depot>"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/02_requetes.hql"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/03_elagage.hql"
 ```
 
-Les six requêtes d'analyse (volume par jour, applications en erreur, SLA, équipes, incidents, résumé d'exécution), puis la démonstration d'élagage. Chaque agrégation sur 90 partitions prend environ 4 minutes parce que Hive passe par MapReduce avec 2 Go de YARN.
+Les six requêtes d'analyse (volume par jour, applications en erreur, SLA, équipes, incidents, résumé d'exécution), puis la démonstration d'élagage. Chaque agrégation sur 90 partitions prend environ 4 minutes, probablement parce que Hive passe par MapReduce avec 2 Go de YARN.
 
 Élagage mesuré :
 
-| Requête | Partitions lues | Durée |
-|---|---|---|
-| `WHERE event_date = '2025-12-01' AND is_error` | 1 (`EXPLAIN DEPENDENCY`) | 18,2 s, 798 erreurs |
-| `WHERE is_error` sans filtre de partition | 90 | 218,0 s, 71 619 erreurs |
+| Requête                                        | Partitions lues          | Durée                   |
+| ---------------------------------------------- | ------------------------ | ----------------------- |
+| `WHERE event_date = '2025-12-01' AND is_error` | 1 (`EXPLAIN DEPENDENCY`) | 18,2 s, 798 erreurs     |
+| `WHERE is_error` sans filtre de partition      | 90                       | 218,0 s, 71 619 erreurs |
 
 ## Chiffres de l'analyse
 
-```bash
-beeline -u "jdbc:hive2://localhost:10000/default;auth=noSasl" -n hadoop --outputformat=table -f partie-2-hive/04_analyse.hql
-python3 partie-2-hive/incidents_hasard.py /tmp/datalake
+```powershell
+cd "<dossier-du-depot>"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/04_analyse.hql"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && python3 partie-2-hive/incidents_hasard.py /tmp/datalake"
 ```
 
-La première commande donne les erreurs par mois et par code, les temps médians et les 95e centiles par application, les taux par équipe et par heure et la répartition des incidents. Compter environ 5 minutes. La seconde calcule le nombre d'incidents attendu si les erreurs tombaient au hasard (359,7 contre 309 observés). Elle lit les CSV du dossier `datalake` avec la bibliothèque standard de Python.
+La première commande donne les erreurs par mois et par code, les temps médians et les 95e centiles par application, les taux par équipe et par heure et la répartition des incidents. La seconde calcule le nombre d'incidents attendu si les erreurs tombaient au hasard (359,7 contre 309 observés). Elle lit les CSV du dossier `datalake` avec la bibliothèque standard de Python.
 
 ## Captures
 
-Les images 01 à 04 sont des captures du navigateur. Les images 05 à 23 reprennent la sortie réelle des commandes, mise en page automatiquement. Cliquer sur un titre pour ouvrir l'image.
+Les images 01 à 04 sont des captures du navigateur. Les images 05 à 23 montrent les commandes PowerShell et leur sortie.
 
 ### HDFS et interfaces web
 
 Captures du navigateur sur le conteneur local
 
-<details>
-<summary>HDFS : partitions du brut</summary>
+HDFS : partitions du brut
 
 ![HDFS : partitions du brut](screenshots/01-hdfs-raw-partitions.png)
 
-</details>
 
-<details>
-<summary>HDFS : les 90 dossiers de processed/events</summary>
+
+HDFS : les 90 dossiers de processed/events
 
 ![HDFS : les 90 dossiers de processed/events](screenshots/02-hdfs-processed-partitions.png)
 
-</details>
 
-<details>
-<summary>HiveServer2 : requêtes exécutées et leurs durées</summary>
+
+HiveServer2 : requêtes exécutées et leurs durées
 
 ![HiveServer2 : requêtes exécutées et leurs durées](screenshots/03-hiveserver2-accueil.png)
 
-</details>
 
-<details>
-<summary>YARN : jobs MapReduce lancés par Hive</summary>
+
+YARN : jobs MapReduce lancés par Hive
 
 ![YARN : jobs MapReduce lancés par Hive](screenshots/04-yarn-jobs-hive.png)
 
-</details>
+
 
 ### Tables et partitions
 
-<details>
-<summary>Les 13 tables externes</summary>
+Les 13 tables externes
 
 ![Les 13 tables externes](screenshots/05-tables-hive.png)
 
-</details>
 
-<details>
-<summary>Contrôle des volumes</summary>
+
+Contrôle des volumes
 
 ![Contrôle des volumes](screenshots/06-comptages.png)
 
-</details>
 
-<details>
-<summary>90 partitions Hive pour 90 dossiers HDFS</summary>
+
+90 partitions Hive pour 90 dossiers HDFS
 
 ![90 partitions Hive pour 90 dossiers HDFS](screenshots/07-partitions-hive-hdfs.png)
 
-</details>
+
 
 ### Requêtes d'analyse
 
-<details>
-<summary>Q1 : volume d'événements par jour</summary>
+Q1 : volume d'événements par jour
 
 ![Q1 : volume d'événements par jour](screenshots/08-requete-q1.png)
 
-</details>
 
-<details>
-<summary>Q2 : applications les plus en erreur</summary>
+
+Q2 : applications les plus en erreur
 
 ![Q2 : applications les plus en erreur](screenshots/09-requete-q2.png)
 
-</details>
 
-<details>
-<summary>Q3 : dépassements de SLA</summary>
+
+Q3 : dépassements de SLA
 
 ![Q3 : dépassements de SLA](screenshots/10-requete-q3.png)
 
-</details>
 
-<details>
-<summary>Q4 : indicateurs par équipe</summary>
+
+Q4 : indicateurs par équipe
 
 ![Q4 : indicateurs par équipe](screenshots/11-requete-q4.png)
 
-</details>
 
-<details>
-<summary>Q5 : incidents par application</summary>
+
+Q5 : incidents par application
 
 ![Q5 : incidents par application](screenshots/12-requete-q5.png)
 
-</details>
 
-<details>
-<summary>Q6 : dernier résumé d'exécution</summary>
+
+Q6 : dernier résumé d'exécution
 
 ![Q6 : dernier résumé d'exécution](screenshots/13-requete-q6.png)
 
-</details>
+
 
 ### Élagage de partitions
 
-<details>
-<summary>Partitions lues avec et sans filtre</summary>
+Partitions lues avec et sans filtre
 
 ![Partitions lues avec et sans filtre](screenshots/14-elagage-partitions-lues.png)
 
-</details>
 
-<details>
-<summary>Durées avec et sans filtre</summary>
+
+Durées avec et sans filtre
 
 ![Durées avec et sans filtre](screenshots/14b-elagage-durees.png)
 
-</details>
+
 
 ### Chiffres de analyse.md
 
-<details>
-<summary>A1 : erreurs et SLA par mois</summary>
+A1 : erreurs et SLA par mois
 
 ![A1 : erreurs et SLA par mois](screenshots/15-analyse-a1.png)
 
-</details>
 
-<details>
-<summary>A2 : codes d'erreur</summary>
+
+A2 : codes d'erreur
 
 ![A2 : codes d'erreur](screenshots/16-analyse-a2.png)
 
-</details>
 
-<details>
-<summary>A3 : temps de réponse par application</summary>
+
+A3 : temps de réponse par application
 
 ![A3 : temps de réponse par application](screenshots/17-analyse-a3.png)
 
-</details>
 
-<details>
-<summary>A4 : taux par équipe</summary>
+
+A4 : taux par équipe
 
 ![A4 : taux par équipe](screenshots/18-analyse-a4.png)
 
-</details>
 
-<details>
-<summary>A5 : incidents par heure</summary>
+
+A5 : incidents par heure
 
 ![A5 : incidents par heure](screenshots/19-analyse-a5.png)
 
-</details>
 
-<details>
-<summary>A6 : incidents par mois</summary>
+
+A6 : incidents par mois
 
 ![A6 : incidents par mois](screenshots/20-analyse-a6.png)
 
-</details>
 
-<details>
-<summary>A7 : jours les plus chargés</summary>
+
+A7 : jours les plus chargés
 
 ![A7 : jours les plus chargés](screenshots/21-analyse-a7.png)
 
-</details>
 
-<details>
-<summary>A8 : incidents par application</summary>
+
+A8 : incidents par application
 
 ![A8 : incidents par application](screenshots/22-analyse-a8.png)
 
-</details>
 
-<details>
-<summary>Incidents observés et attendus par hasard</summary>
+
+Incidents observés et attendus par hasard
 
 ![Incidents observés et attendus par hasard](screenshots/23-incidents-hasard.png)
-
-</details>
