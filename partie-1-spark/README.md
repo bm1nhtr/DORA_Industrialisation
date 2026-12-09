@@ -40,6 +40,14 @@ Deux chemins sont à remplacer dans les commandes, avec le dossier de chacun :
 
 ### 1. Démarrer le conteneur
 
+Docker Desktop doit déjà tourner. Sinon `docker` répond `failed to connect to the docker API`. Cette commande répond par un numéro de version quand Docker est prêt :
+
+```powershell
+docker info --format "{{.ServerVersion}}"
+```
+
+Ensuite :
+
 ```powershell
 docker start tp-hadoop
 docker inspect tp-hadoop --format "health={{.State.Health.Status}} restarts={{.RestartCount}}"

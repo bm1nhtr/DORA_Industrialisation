@@ -28,7 +28,7 @@ Le dernier appel doit lister les 13 tables de la base `dora`. Pour la suite, la 
 docker exec tp-hadoop bash -lc "cd /tmp/dora && python3 partie-2-hive/incidents_hasard.py /tmp/datalake"
 ```
 
-`incidents_hasard.py` lit les CSV déposés dans le conteneur par la partie 1, sous `/tmp/datalake`.
+`incidents_hasard.py` lit les CSV de `/tmp/datalake/raw`, copiés dans le conteneur à l'étape 2 de la partie 1. Sans ce dossier, le script s'arrête avec `aucun CSV trouvé`. La sortie commence par `cellules 25920` et `total : observés 309, attendus 359.7`, suivis du détail par application puis par heure.
 
 ## Arborescence
 
