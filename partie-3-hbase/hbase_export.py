@@ -47,3 +47,23 @@ for fam_col, val in [("state:error_rate", F.col("error_rate")), ("state:p95_resp
     c = m.select(put("app_status", F.col("app_id"), fam_col, val, ts_end))
     status = c if status is None else status.union(c)
 
+# 3. recent_events : erreurs ou dépassements SLA des 7 derniers jours seulement
+rec = (ev.filter(F.col("event_date") > F.date_sub(F.lit(max_date), WINDOW_DAYS))
+       .filter(F.col("is_error") | F.col("sla_breach_calc"))
+       .withColumn("ms", F.unix_timestamp("event_ts") * 1000)
+       .withColumn("rk", F.concat_ws("#", "app_id", F.lpad((F.lit(9999999999999) - F.col("ms")).cast("string"), 13, "0"),
+                                     "event_id")))
+recent = None
+for fam_col, val in [("event:severity", F.col("severity")), ("event:status_code", F.col("status_code")),
+                     ("event:response_time_ms", F.col("response_time_ms")),
+                     ("links:day", F.col("event_date").cast("string"))]:
+    c = rec.select(put("recent_events", F.col("rk"), fam_col, val))
+    recent = c if recent is None else recent.union(c)
+
+# 4. request_index : request_id -> rowkey de recent_events (pour les mêmes lignes seulement)
+index = rec.select(put("request_index", F.col("request_id"), "links:recent_rowkey", F.col("rk")))
+
+out = incidents.union(status).union(recent).union(index)
+out.coalesce(1).write.mode("overwrite").text(f"{P}/hbase_puts")
+print("PUTS", out.count(), "RECENT_LIGNES", rec.count())
+spark.stop()
