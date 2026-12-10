@@ -90,20 +90,27 @@ Deux moments. La première fois, on dépose les données, on copie le job, on le
 
 ### 1. Démarrer le conteneur
 
+Docker Desktop doit déjà tourner. Sinon `docker` répond `failed to connect to the docker API`. Cette commande répond par un numéro de version quand Docker est prêt :
+
+```powershell
+docker info --format "{{.ServerVersion}}"
+```
+
+Ensuite :
+
 ```powershell
 docker start tp-hadoop
 docker inspect tp-hadoop --format "health={{.State.Health.Status}} restarts={{.RestartCount}}"
 ```
 
-Répéter la deuxième commande jusqu'à lire `healthy`. Le statut reste `starting` environ deux minutes, le temps que le NameNode sorte du safe mode.
-
-S'il reste `starting` après un arrêt suivi d'un redémarrage :
+Répéter la deuxième commande jusqu'à ce que `restarts` ne change plus. Cette partie a besoin de HDFS et de YARN. Le statut `health` décrit l'image entière. On passe à l'étape 2 quand le safe mode est quitté et que la commande suivante affiche `PART1_PORTS_OPEN`.
 
 ```powershell
-docker exec tp-hadoop bash -lc "hdfs dfsadmin -safemode leave"
+docker exec tp-hadoop bash -lc "until hdfs dfsadmin -safemode get; do sleep 2; done; hdfs dfsadmin -safemode leave"
+docker exec tp-hadoop bash -lc "nc -z localhost 9000 && nc -z localhost 9870 && nc -z localhost 8088 && echo PART1_PORTS_OPEN"
 ```
 
-Relancer ensuite `docker inspect` et attendre `healthy`.
+La première commande attend le NameNode, puis quitte le safe mode. `9000` est le NameNode, `9870` sa page web, `8088` la page YARN.
 
 ### 2. Voir ce qui est déjà sur HDFS
 
@@ -182,7 +189,7 @@ Ce résultat est copié dans `resultats/audit-run-summary.txt`.
 
 ### 6. Revoir le résultat
 
-Le conteneur est `healthy`. Spark reste arrêté. Les fichiers écrits au lancement sont toujours sur HDFS.
+Spark reste arrêté. Les fichiers écrits au lancement sont toujours sur HDFS.
 
 ```powershell
 docker exec tp-hadoop bash -lc "hdfs dfs -ls /user/hadoop/dora; echo '---'; hdfs dfs -ls /user/hadoop/dora/processed"
@@ -236,19 +243,20 @@ Pour le voir : http://localhost:9870, **Utilities**, **Browse the file system**,
 
 ### 4. Lancer le job sur ce dossier
 
-Le script est celui de l'étape 4 du pipeline. Seul le chemin final change : `/user/hadoop/dora_test`. Si le conteneur est neuf, refaire d'abord cette copie.
+Spark exécute le fichier qui est dans le conteneur, pas celui qui vient d'être modifié sur Windows. On recopie donc `dora_pipeline.py` avant le lancement. Le chemin final est `/user/hadoop/dora_test`.
 
 ```powershell
+docker cp "<dossier-du-depot>\partie-1-spark\dora_pipeline.py" tp-hadoop:/tmp/dora/partie-1-spark/dora_pipeline.py
 docker exec tp-hadoop bash -lc "cd /tmp/dora && spark-submit --master yarn --deploy-mode client --num-executors 1 --executor-memory 512m --driver-memory 768m partie-1-spark/dora_pipeline.py /user/hadoop/dora_test"
 ```
 
-Sur 50 lignes, le job dure environ une minute. La ligne `RUN_SUMMARY` porte `rows_in` 50, `rows_valid` 40, `rows_rejected` 10. Dans `rejected_by_reason`, `event_id_en_double` vaut 2 et `severity_invalide` vaut 1. Les sept autres raisons valent 1.
+Sur 50 lignes, le job dure environ une minute. La ligne `RUN_SUMMARY` porte `rows_in` 50, `rows_valid` 40, `rows_rejected` 10. Dans `rejected_by_reason`, `severity_invalide` vaut 2 : la valeur `FATAL` et la cellule vide. `event_id_en_double` vaut 1. Les sept autres raisons valent 1.
 
 ```text
-RUN_SUMMARY {"run_id": "00b931135ce1", "base": "/user/hadoop/dora_test", "input_files": 1, "rows_in": 50, "rows_valid": 40, "rows_rejected": 10, "rejected_by_reason": "{\"app_id_inconnu\": 1, \"app_id_manquant\": 1, \"date_differente_du_chemin\": 1, \"event_id_en_double\": 2, \"event_id_manquant\": 1, \"event_ts_invalide\": 1, \"response_time_invalide\": 1, \"severity_invalide\": 1, \"status_code_invalide\": 1}", "warn_sla_flag_mismatch": 0, "warn_events_before_deploy": 40, "info_error_without_code": 3, "incidents": 0, "min_5xx": 5, "min_error_rate": 0.2, "duration_s": 16.0, "run_ts": "2026-12-05 19:03:27", "run_date": "2026-12-05"}
+RUN_SUMMARY {"run_id": "cec5b8c758a4", "base": "/user/hadoop/dora_test", "input_files": 1, "rows_in": 50, "rows_valid": 40, "rows_rejected": 10, "rejected_by_reason": "{\"app_id_inconnu\": 1, \"app_id_manquant\": 1, \"date_differente_du_chemin\": 1, \"event_id_en_double\": 1, \"event_id_manquant\": 1, \"event_ts_invalide\": 1, \"response_time_invalide\": 1, \"severity_invalide\": 2, \"status_code_invalide\": 1}", "warn_sla_flag_mismatch": 0, "warn_events_before_deploy": 40, "info_error_without_code": 3, "incidents": 0, "min_5xx": 5, "min_error_rate": 0.2, "duration_s": 15.5, "run_ts": "2026-12-05 20:42:22", "run_date": "2026-12-05"}
 ```
 
-Pour revoir ce résultat plus tard, le conteneur `healthy` suffit. Le chemin à ouvrir sur http://localhost:9870 est `/user/hadoop/dora_test`. Le jeu complet reste sous `/user/hadoop/dora`.
+Pour revoir ce résultat plus tard, rouvrir le conteneur et le NameNode suffit. Le chemin à ouvrir sur http://localhost:9870 est `/user/hadoop/dora_test`. Le jeu complet reste sous `/user/hadoop/dora`.
 
 ![NameNode en local : CSV du jeu dora_test](img/5.png)
 
