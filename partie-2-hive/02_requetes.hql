@@ -1,4 +1,7 @@
 USE dora;
+-- Mode local : les calculs tournent dans un seul processus, sans réservation de tâches par YARN
+-- Adapté ici (un conteneur, petites données). Sur un vrai cluster, retirer cette ligne
+SET mapreduce.framework.name=local;
 -- Les requêtes travaillent dans la base dora
 -- Lit les fichiers sans les regrouper, pour que les en-têtes CSV ne soient pas comptés
 SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat;

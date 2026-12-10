@@ -1,4 +1,7 @@
 USE dora;
+-- Mode local : les calculs tournent dans un seul processus, sans réservation de tâches par YARN
+-- Adapté ici (un conteneur, petites données). Sur un vrai cluster, retirer cette ligne
+SET mapreduce.framework.name=local;
 -- L'élagage : Hive ne lit que les partitions utiles au filtre
 -- Les requêtes travaillent dans la base dora
 -- Même réglage de lecture que dans 02_requetes.hql
