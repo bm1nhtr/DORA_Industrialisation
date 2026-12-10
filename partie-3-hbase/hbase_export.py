@@ -26,3 +26,24 @@ ev = spark.read.parquet(f"{P}/events")
 max_date = ev.agg(F.max("event_date")).first()[0]
 print("DERNIER_JOUR", max_date)
 
+# 1. incidents : 1 ligne par incident, lien vers la partition HDFS qui contient le détail
+inc = spark.read.parquet(f"{P}/incident_candidates")
+rk_inc = F.concat(F.lit("incident#"), F.col("event_date").cast("string"), F.lit("#"), "incident_id")
+link_inc = F.concat(F.lit(f"{P}/incident_candidates/event_date="), F.col("event_date").cast("string"))
+incidents = None
+for fam_col, val in [("identity:app_id", F.col("app_id")), ("identity:team_id", F.col("team_id")),
+                     ("identity:hour", F.col("event_hour")), ("state:errors", F.col("errors")),
+                     ("state:error_rate", F.col("error_rate")), ("links:hdfs", link_inc)]:
+    c = inc.select(put("incidents", rk_inc, fam_col, val))
+    incidents = c if incidents is None else incidents.union(c)
+
+# 2. app_status : un `put` par jour et par application sur les 3 derniers jours, horodaté à la fin du jour (versions)
+m = (spark.read.parquet(f"{P}/daily_app_metrics")
+     .filter(F.col("event_date") > F.date_sub(F.lit(max_date), 3)))
+ts_end = F.unix_timestamp(F.concat(F.col("event_date").cast("string"), F.lit(" 23:59:59"))) * 1000
+status = None
+for fam_col, val in [("state:error_rate", F.col("error_rate")), ("state:p95_response_ms", F.col("p95_response_ms")),
+                     ("state:sla_breaches", F.col("sla_breaches")), ("audit:source_day", F.col("event_date"))]:
+    c = m.select(put("app_status", F.col("app_id"), fam_col, val, ts_end))
+    status = c if status is None else status.union(c)
+
