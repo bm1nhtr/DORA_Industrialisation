@@ -31,12 +31,7 @@ Fichiers : `partie-1-spark/dora_pipeline.py` (job principal), `make_damaged.py` 
 
 Un seul passage : déposer les données, copier le job, le lancer. Le terminal affiche `RUN_SUMMARY` au bout d'environ trois minutes. Les nombres attendus sont `rows_in` 900000, `rows_rejected` 0, `incidents` 309.
 
-Deux chemins sont à remplacer dans les commandes, avec le dossier de chacun :
-
-| Marque | Dossier |
-|---|---|
-| `<dossier-du-datalake>` | le répertoire fourni par l'enseignant, celui qui contient `raw/` et `reference/` |
-| `<dossier-du-depot>` | la racine de ce dépôt, celle qui contient `partie-1-spark/` |
+Ouvrir le terminal à la racine de ce dépôt, celle qui contient `partie-1-spark/`. Le chemin du dossier `datalake` se récupère comme dans le README à la racine. On le colle une fois dans `$datalake`. Les commandes suivantes réutilisent cette variable.
 
 ### 1. Démarrer le conteneur
 
@@ -65,7 +60,8 @@ La première commande attend le NameNode, puis quitte le safe mode. `9000` est l
 ### 2. Déposer raw et reference sur HDFS
 
 ```powershell
-docker cp "<dossier-du-datalake>" tp-hadoop:/tmp/datalake
+$datalake = ""   # exemple : C:\Users\moi\big-data\tp\08-dora-industrialisation\datalake
+docker cp "$datalake" tp-hadoop:/tmp/datalake
 docker exec tp-hadoop bash -lc "hdfs dfs -mkdir -p /user/hadoop/dora && hdfs dfs -put /tmp/datalake/raw /tmp/datalake/reference /user/hadoop/dora/ && hdfs dfs -ls /user/hadoop/dora"
 ```
 
@@ -77,7 +73,7 @@ Le sujet demande `/user/<identifiant>/datalake`. Sur ce Docker, `<identifiant>` 
 
 ```powershell
 docker exec tp-hadoop bash -lc "mkdir -p /tmp/dora/partie-1-spark"
-docker cp "<dossier-du-depot>\partie-1-spark\dora_pipeline.py" tp-hadoop:/tmp/dora/partie-1-spark/dora_pipeline.py
+docker cp .\partie-1-spark\dora_pipeline.py tp-hadoop:/tmp/dora/partie-1-spark/dora_pipeline.py
 ```
 
 Spark n'exécute que le fichier présent dans le conteneur.
@@ -212,9 +208,9 @@ Sur les 25 920 cellules (application, jour, heure) le taux d'erreur médian est 
 Le fichier part dans `/user/hadoop/dora_test`, à part du jeu complet. `reference` est copié depuis `/user/hadoop/dora`, parce que le job s'en sert pour reconnaître un `app_id` inconnu. Spark exécute le fichier qui est dans le conteneur, donc on recopie `dora_pipeline.py` avant le lancement. Le chemin final est `/user/hadoop/dora_test`.
 
 ```powershell
-python "<dossier-du-depot>\partie-1-spark\make_damaged.py" "<dossier-du-datalake>\raw\application_logs\year=2025\month=12\day=01\application_logs.csv" "$env:TEMP\damaged.csv"
+python .\partie-1-spark\make_damaged.py "$datalake\raw\application_logs\year=2025\month=12\day=01\application_logs.csv" "$env:TEMP\damaged.csv"
 docker cp "$env:TEMP\damaged.csv" tp-hadoop:/tmp/damaged.csv
-docker cp "<dossier-du-depot>\partie-1-spark\dora_pipeline.py" tp-hadoop:/tmp/dora/partie-1-spark/dora_pipeline.py
+docker cp .\partie-1-spark\dora_pipeline.py tp-hadoop:/tmp/dora/partie-1-spark/dora_pipeline.py
 docker exec tp-hadoop bash -lc "hdfs dfs -rm -r -f /user/hadoop/dora_test; hdfs dfs -mkdir -p /user/hadoop/dora_test/raw/application_logs/year=2025/month=12/day=01; hdfs dfs -put /tmp/damaged.csv /user/hadoop/dora_test/raw/application_logs/year=2025/month=12/day=01/application_logs.csv; hdfs dfs -cp /user/hadoop/dora/reference /user/hadoop/dora_test/reference"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && spark-submit --master yarn --deploy-mode client --num-executors 1 --executor-memory 512m --driver-memory 768m partie-1-spark/dora_pipeline.py /user/hadoop/dora_test"
 ```

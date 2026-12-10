@@ -6,10 +6,9 @@ Elle fournit aussi `run_all.sh`, à la racine du dépôt, qui relance toute la c
 
 ## Démarrage rapide
 
-Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` existe). Les commandes sont pour PowerShell. `<dossier-du-depot>` est la racine de ce dépôt, celle qui contient `partie-3-hbase/`.
+Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` existe). Les commandes sont pour PowerShell. Ouvrir le terminal à la racine de ce dépôt, celle qui contient `partie-3-hbase/`.
 
 ```powershell
-cd "<dossier-du-depot>"
 docker start tp-hadoop
 docker exec tp-hadoop bash -lc "until nc -z localhost 16010 && nc -z localhost 16030; do hdfs dfsadmin -safemode leave >/dev/null 2>&1; sleep 2; done; echo HBASE_OPEN"
 ```
@@ -124,7 +123,7 @@ Pour comparaison, la requête Hive la plus ciblée du projet (un seul jour) pren
 Ce script ne sert pas à lancer seulement cette partie. Il rejoue HDFS, Spark, Hive puis HBase, dans le conteneur. Le dépôt doit déjà être dans `/tmp/dora` et le datalake dans `/tmp/datalake`.
 
 ```powershell
-docker cp "<dossier-du-depot>\run_all.sh" tp-hadoop:/tmp/dora/run_all.sh
+docker cp .\run_all.sh tp-hadoop:/tmp/dora/run_all.sh
 docker exec tp-hadoop bash -lc "cd /tmp/dora && bash run_all.sh"
 ```
 

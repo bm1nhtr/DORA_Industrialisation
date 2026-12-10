@@ -8,10 +8,9 @@ Fichiers : `01_tables.hql` (13 tables), `02_requetes.hql` (6 analyses), `03_elag
 
 ## Démarrage rapide
 
-Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` et `audit` existent dans HDFS). Les commandes sont pour **PowerShell**. `<dossier-du-depot>` est la racine de ce dépôt, celle qui contient `partie-2-hive/`.
+Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` et `audit` existent dans HDFS). Les commandes sont pour **PowerShell**. Ouvrir le terminal à la racine de ce dépôt, celle qui contient `partie-2-hive/`.
 
 ```powershell
-cd "<dossier-du-depot>"
 docker start tp-hadoop
 docker exec tp-hadoop bash -lc "until nc -z localhost 10000; do hdfs dfsadmin -safemode leave >/dev/null 2>&1; sleep 2; done; echo HIVE_OPEN"
 docker exec tp-hadoop bash -lc "rm -rf /tmp/dora/partie-2-hive && mkdir -p /tmp/dora/partie-2-hive"
@@ -95,28 +94,24 @@ partie-2-hive/
 ## Hive : tables externes et requêtes
 
 ```powershell
-cd "<dossier-du-depot>"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop -f partie-2-hive/01_tables.hql"
 ```
 
 Crée la base `dora` et 13 tables externes (1 brute, 6 référentiels, 4 de `processed`, 2 d'audit), avec `MSCK REPAIR TABLE` pour retrouver les partitions. L'utilisateur est `hadoop` et pas `root` : avec `root`, Hive refuse l'accès à `/tmp/hadoop-yarn` ("Permission denied ... access=EXECUTE").
 
 ```powershell
-cd "<dossier-du-depot>"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW TABLES;'"
 ```
 
 Liste les tables pour vérifier qu'elles existent toutes.
 
 ```powershell
-cd "<dossier-du-depot>"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SET mapreduce.framework.name=local; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat; SELECT COUNT(*) FROM raw_application_logs; SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events; SELECT COUNT(*) FROM processed_incident_candidates;'"
 ```
 
 Compte les lignes. Le réglage `HiveInputFormat` évite que l'en-tête CSV soit mal ignoré quand Hive regroupe plusieurs fichiers. Résultats : 900 000 en brut, 900 000 en `processed`, 309 incidents, dates du 2025-12-01 au 2026-02-28.
 
 ```powershell
-cd "<dossier-du-depot>"
 (docker exec tp-hadoop bash -lc "hdfs dfs -ls /user/hadoop/dora/processed/events" | Select-String "event_date=").Count
 (docker exec tp-hadoop bash -lc "beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW PARTITIONS processed_events;'" | Select-String "event_date=").Count
 ```
@@ -124,7 +119,6 @@ cd "<dossier-du-depot>"
 Compare les partitions Hive et les dossiers HDFS. Résultat : 90 et 90.
 
 ```powershell
-cd "<dossier-du-depot>"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/02_requetes.hql"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/03_elagage.hql"
 ```
@@ -141,7 +135,6 @@ Les six requêtes d'analyse (volume par jour, applications en erreur, SLA, équi
 ## Chiffres de l'analyse
 
 ```powershell
-cd "<dossier-du-depot>"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/04_analyse.hql"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && python3 partie-2-hive/incidents_hasard.py /tmp/datalake"
 ```
