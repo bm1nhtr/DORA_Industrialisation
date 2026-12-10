@@ -62,7 +62,7 @@ La première commande attend le NameNode, puis quitte le safe mode. `9000` est l
 ```powershell
 $datalake = ""   # exemple : C:\Users\moi\big-data\tp\08-dora-industrialisation\datalake
 docker cp "$datalake" tp-hadoop:/tmp/datalake
-docker exec tp-hadoop bash -lc "hdfs dfs -mkdir -p /user/hadoop/dora && hdfs dfs -put /tmp/datalake/raw /tmp/datalake/reference /user/hadoop/dora/ && hdfs dfs -ls /user/hadoop/dora"
+docker exec tp-hadoop bash -lc "hdfs dfs -mkdir -p /user/hadoop/dora && hdfs dfs -put -f /tmp/datalake/raw /tmp/datalake/reference /user/hadoop/dora/ && hdfs dfs -ls /user/hadoop/dora"
 ```
 
 La première commande copie le datalake Windows dans le conteneur. La seconde crée `/user/hadoop/dora` et y envoie `raw` et `reference`.

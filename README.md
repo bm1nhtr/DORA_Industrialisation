@@ -12,6 +12,20 @@ Le jeu compte 90 jours et 900 000 événements sur Docker. La zone brute reste t
 - servir quelques accès par clé dans HBase ;
 - conserver les rejets et un résumé d'exécution.
 
+## Architecture
+
+```text
+datalake/ (raw, reference)
+        |
+        v
+HDFS /user/hadoop/dora  ->  Spark  ->  processed/ (Parquet) et audit/
+
+Hive   tables externes sur raw, reference, processed et audit
+HBase  chargé depuis processed/ (events, daily_app_metrics, incident_candidates)
+```
+
+Hive et HBase lisent les sorties de Spark et ne dépendent pas l'un de l'autre. La zone `raw` n'est jamais modifiée.
+
 ## Données
 
 Ce dépôt ne contient pas les fichiers sources. Les logs et les référentiels sont dans le dossier `datalake/` de cette référence : [tp/08-dora-industrialisation](https://github.com/elomedah/big-data/tree/main/tp/08-dora-industrialisation).
