@@ -16,3 +16,9 @@ hdfs dfs -test -d "$BASE/raw" || hdfs dfs -put "$DATALAKE/raw" "$DATALAKE/refere
 echo "== 2. Spark : qualité, enrichissement, indicateurs, Parquet, audit"
 $SPARK partie-1-spark/dora_pipeline.py "$BASE" 2>&1 | grep RUN_SUMMARY
 
+echo "== 3. Hive : tables externes (chemins adaptés à BASE)"
+sed "s#/user/hadoop/dora#$BASE#g" partie-2-hive/01_tables.hql > /tmp/01_tables.hql
+beeline -u "$JDBC" -n hadoop -f /tmp/01_tables.hql > /tmp/hive_ddl.log 2>&1
+echo "partitions Hive : $(beeline -u "$JDBC" -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW PARTITIONS processed_events;' | grep -c event_date=)"
+echo "dossiers HDFS   : $(hdfs dfs -ls "$BASE/processed/events" | grep -c event_date=)"
+
