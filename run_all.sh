@@ -22,3 +22,12 @@ beeline -u "$JDBC" -n hadoop -f /tmp/01_tables.hql > /tmp/hive_ddl.log 2>&1
 echo "partitions Hive : $(beeline -u "$JDBC" -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SHOW PARTITIONS processed_events;' | grep -c event_date=)"
 echo "dossiers HDFS   : $(hdfs dfs -ls "$BASE/processed/events" | grep -c event_date=)"
 
+echo "== 4. HBase : tables, export des put depuis processed, chargement"
+$SPARK partie-3-hbase/hbase_export.py "$BASE" 2>&1 | grep -E "DERNIER_JOUR|PUTS"
+hbase shell -n partie-3-hbase/01_create.hb > /tmp/hbase_create.log 2>&1
+{ hdfs dfs -cat "$BASE"/processed/hbase_puts/part-*.txt; echo exit; } > /tmp/puts.hb
+hbase shell -n /tmp/puts.hb > /tmp/hbase_load.log 2>&1
+printf 'count "incidents"\ncount "app_status"\ncount "recent_events", CACHE => 5000\ncount "request_index", CACHE => 5000\nexit\n' > /tmp/count.hb
+hbase shell -n /tmp/count.hb 2>&1 | grep "row(s)"
+
+echo "== Terminé. Démo : beeline -f partie-2-hive/02_requetes.hql, partie-2-hive/03_elagage.hql, hbase shell -n partie-3-hbase/02_demo.hb"
