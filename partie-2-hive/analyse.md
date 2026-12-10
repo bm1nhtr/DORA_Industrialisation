@@ -81,8 +81,8 @@ La répartition s'écarte en revanche du modèle :
 | Observation | Ce qu'elle dit de la chaîne |
 |---|---|
 | Parquet : 75 Mo contre 293,5 Mo de CSV | le format en colonnes divise la place par 3,9 |
-| Filtre sur la date : 18,2 s contre 218,0 s | le partitionnement par `event_date` rend la requête 12 fois plus rapide |
-| Une agrégation Hive prend environ 4 minutes en local | Hive sur MapReduce convient à l'analyse différée, les accès immédiats passent par HBase |
+| Filtre sur la date : 18,2 s contre 218,0 s avec YARN, 1,3 s contre 3,5 s en mode local | le partitionnement par `event_date` évite de lire 89 partitions sur 90 |
+| Une agrégation Hive prend environ 4 minutes avec YARN, quelques secondes en mode local | sur un seul conteneur, l'organisation par YARN coûte plus que le calcul. Les accès immédiats passent par HBase |
 | 47,6% des événements précèdent leur déploiement | la colonne `deployment_id` ne permet pas d'attribuer une erreur à une version |
 | 0 rejet sur 90 jours | les données fournies sont propres, les règles sont vérifiées sur le jeu abîmé |
 

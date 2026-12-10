@@ -13,7 +13,7 @@ Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 
 ```powershell
 cd "<dossier-du-depot>"
 docker start tp-hadoop
-docker exec tp-hadoop bash -lc "until nc -z localhost 10000; do sleep 2; done; echo HIVE_OPEN"
+docker exec tp-hadoop bash -lc "until nc -z localhost 10000; do hdfs dfsadmin -safemode leave >/dev/null 2>&1; sleep 2; done; echo HIVE_OPEN"
 docker exec tp-hadoop bash -lc "rm -rf /tmp/dora/partie-2-hive && mkdir -p /tmp/dora/partie-2-hive"
 docker cp .\partie-2-hive\. tp-hadoop:/tmp/dora/partie-2-hive/
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop -f partie-2-hive/01_tables.hql"
@@ -23,7 +23,7 @@ docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localho
 docker exec tp-hadoop bash -lc "cd /tmp/dora && python3 partie-2-hive/incidents_hasard.py /tmp/datalake"
 ```
 
-Ce bloc dure environ 1 minute après le démarrage du conteneur. Il doit afficher `HIVE_OPEN`, les 13 tables de la base `dora`, `90` puis `90` (partitions HDFS et Hive), et `total : observés 309, attendus 359.7`. `docker start` démarre le conteneur s'il est arrêté, puis la deuxième commande attend HiveServer2 (port 10000). Si HDFS reste bloqué en safe mode après le démarrage, la partie 1 donne la commande de sortie (étape 1 du démarrage rapide). `01_tables.hql` recrée les tables externes, les fichiers HDFS de la partie 1 restent en place. Ce sont les commandes des sections plus bas, sans leur explication.
+Ce bloc dure environ 1 minute après le démarrage du conteneur. Il doit afficher `HIVE_OPEN`, les 13 tables de la base `dora`, `90` puis `90` (partitions HDFS et Hive), et `total : observés 309, attendus 359.7`. `docker start` démarre le conteneur s'il est arrêté, puis la deuxième commande attend HiveServer2 (port 10000) en sortant HDFS du safe mode (lecture seule au démarrage). Sans cette sortie, le script de démarrage du conteneur peut échouer à sa première écriture dans HDFS et le conteneur redémarre en boucle, donc `HIVE_OPEN` ne s'affiche jamais. Si la commande s'arrête sans afficher `HIVE_OPEN`, la relancer. `01_tables.hql` recrée les tables externes, les fichiers HDFS de la partie 1 restent en place. Ce sont les commandes des sections plus bas, sans leur explication.
 
 Les requêtes d'analyse sont longues, mais leurs sorties sont déjà enregistrées dans `resultats/`. Pour les lire tout de suite, sans lancer Hive :
 
@@ -33,23 +33,27 @@ Get-Content .\partie-2-hive\resultats\hive-analyse.txt -Encoding UTF8
 Get-Content .\partie-2-hive\resultats\hive-requetes.txt -Encoding UTF8
 ```
 
-`incidents-hasard.txt` fait 42 lignes (incidents observés et attendus), `hive-analyse.txt` 130 lignes (sorties de `04_analyse.hql`) et `hive-requetes.txt` 989 lignes (sorties de `02_requetes.hql` et `03_elagage.hql`, dont la liste des 90 partitions). Les mêmes sorties, mises en page, sont dans les captures `screenshots/05` à `23`. Pour relancer les requêtes, depuis le même dossier :
+`incidents-hasard.txt` fait 42 lignes (incidents observés et attendus), `hive-analyse.txt` 130 lignes (sorties de `04_analyse.hql`) et `hive-requetes.txt` 583 lignes (sorties de `02_requetes.hql` et `03_elagage.hql`, dont la liste des 90 partitions). Les mêmes sorties, mises en page, sont dans les captures `screenshots/05` à `23`. Pour relancer les requêtes, depuis le même dossier :
 
 ```powershell
-docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat; SELECT COUNT(*) FROM raw_application_logs; SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events; SELECT COUNT(*) FROM processed_incident_candidates;'"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SET mapreduce.framework.name=local; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat; SELECT COUNT(*) FROM raw_application_logs; SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events; SELECT COUNT(*) FROM processed_incident_candidates;'"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/02_requetes.hql"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/03_elagage.hql"
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/04_analyse.hql"
 ```
 
-| Commande                        | Durée                                                                       | Résultat attendu          |
-| ------------------------------- | --------------------------------------------------------------------------- | ------------------------- |
-| Comptage avec `HiveInputFormat` | plusieurs minutes, non mesuré (environ 4 min par requête sur 90 partitions) | 900 000, 900 000, 309     |
-| `02_requetes.hql`               | environ 20 min (Q1 à Q5 entre 229 et 243 s chacune, Q6 24 s)                | 6 tableaux                |
-| `03_elagage.hql`                | environ 4 min (240 s mesuré)                                                | 1 partition lue contre 90 |
-| `04_analyse.hql`                | de 5 à 30 min, non mesuré en entier (A1 seule dure 232 s)                   | 8 tableaux                |
+| Commande                        | Durée en mode local | Résultat attendu          |
+| ------------------------------- | ------------------- | ------------------------- |
+| Comptage avec `HiveInputFormat` | environ 15 s | 900 000, 900 000, 309     |
+| `02_requetes.hql`               | environ 40 s        | 6 tableaux                |
+| `03_elagage.hql`                | environ 10 s        | 1 partition lue contre 90 |
+| `04_analyse.hql`                | environ 20 s        | 8 tableaux                |
 
-Ces durées sont normales ici, les requêtes sont correctes. Une requête qui lit les 90 partitions dure environ 4 minutes, la même requête sur 1 partition environ 20 s. Le temps suit donc le nombre de partitions lues, et le volume (75 Mo en Parquet, 900 000 lignes) joue peu. Hive tourne sur MapReduce (le journal affiche "Hive-on-MR is deprecated"), avec 2 Go de mémoire pour YARN dans un seul conteneur Docker. Chaque partition lancerait sa propre tâche MapReduce, et chaque tâche aurait un coût de démarrage fixe. Cette explication est une hypothèse à partir du journal, elle n'a pas été isolée par une mesure. Hive sert à l'analyse différée. Les réponses immédiates passent par HBase.
+### Pourquoi le mode local
+
+Les trois fichiers de requêtes et la commande de comptage commencent par `SET mapreduce.framework.name=local;`. Le calcul reste du MapReduce, mais il tourne dans un seul processus au lieu d'attendre que YARN réserve et démarre des tâches. Le conteneur est la seule machine et les données sont petites (75 Mo en Parquet), il n'y a donc rien à répartir.
+
+Avec YARN, une requête sur les 90 partitions durait environ 4 minutes et `02_requetes.hql` environ 20 minutes. Les tableaux obtenus en mode local sont les mêmes (seuls changent l'identifiant et la durée du dernier run Spark dans Q6). YARN reste installé et démarré. Sur un vrai cluster, retirer cette ligne pour répartir le calcul entre les machines.
 
 ## Arborescence
 
@@ -76,7 +80,7 @@ partie-2-hive/
 - ⚠️ **Compter les tables CSV demande `SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat;`**. Avec le réglage par défaut (`CombineHiveInputFormat`), constaté sur Hive, les en-têtes sont comptés : 900 090 lignes au lieu de 900 000 en brut (une de trop par fichier) et 13 applications au lieu de 12. Le réglage vaut pour la session `beeline`. `02_requetes.hql` et `03_elagage.hql` le posent déjà, une requête tapée à la main doit le poser aussi.
 - Les tables de `processed` sont en Parquet, partitionnées par `event_date`.
 - Preuve que les partitions correspondent aux dossiers : `SHOW PARTITIONS` donne 90, `hdfs dfs -ls` donne 90.
-- Preuve de l'élagage : `EXPLAIN DEPENDENCY` liste une seule partition avec le filtre `event_date = '2025-12-01'` et 90 sans. Temps mesurés : 18,2 s contre 218,0 s.
+- Preuve de l'élagage : `EXPLAIN DEPENDENCY` liste une seule partition avec le filtre `event_date = '2025-12-01'` et 90 sans. Temps mesurés en mode local : 1,3 s contre 3,5 s (18,2 s contre 218,0 s avec YARN).
 
 ## Hive : tables externes et requêtes
 
@@ -96,7 +100,7 @@ Liste les tables pour vérifier qu'elles existent toutes.
 
 ```powershell
 cd "<dossier-du-depot>"
-docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat; SELECT COUNT(*) FROM raw_application_logs; SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events; SELECT COUNT(*) FROM processed_incident_candidates;'"
+docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --silent=true --outputformat=tsv2 -e 'USE dora; SET mapreduce.framework.name=local; SET hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat; SELECT COUNT(*) FROM raw_application_logs; SELECT COUNT(*), MIN(event_ts), MAX(event_ts) FROM processed_events; SELECT COUNT(*) FROM processed_incident_candidates;'"
 ```
 
 Compte les lignes. Le réglage `HiveInputFormat` évite que l'en-tête CSV soit mal ignoré quand Hive regroupe plusieurs fichiers. Résultats : 900 000 en brut, 900 000 en `processed`, 309 incidents, dates du 2025-12-01 au 2026-02-28.
@@ -115,14 +119,14 @@ docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localho
 docker exec tp-hadoop bash -lc "cd /tmp/dora && beeline -u 'jdbc:hive2://localhost:10000/default;auth=noSasl' -n hadoop --outputformat=table -f partie-2-hive/03_elagage.hql"
 ```
 
-Les six requêtes d'analyse (volume par jour, applications en erreur, SLA, équipes, incidents, résumé d'exécution), puis la démonstration d'élagage. Chaque agrégation sur 90 partitions prend environ 4 minutes, probablement parce que Hive passe par MapReduce avec 2 Go de YARN.
+Les six requêtes d'analyse (volume par jour, applications en erreur, SLA, équipes, incidents, résumé d'exécution), puis la démonstration d'élagage. Les deux fichiers tournent en mode local, expliqué plus haut.
 
 Élagage mesuré :
 
 | Requête                                        | Partitions lues          | Durée                   |
 | ---------------------------------------------- | ------------------------ | ----------------------- |
-| `WHERE event_date = '2025-12-01' AND is_error` | 1 (`EXPLAIN DEPENDENCY`) | 18,2 s, 798 erreurs     |
-| `WHERE is_error` sans filtre de partition      | 90                       | 218,0 s, 71 619 erreurs |
+| `WHERE event_date = '2025-12-01' AND is_error` | 1 (`EXPLAIN DEPENDENCY`) | 1,3 s, 798 erreurs      |
+| `WHERE is_error` sans filtre de partition      | 90                       | 3,5 s, 71 619 erreurs   |
 
 ## Chiffres de l'analyse
 
@@ -160,7 +164,7 @@ HiveServer2 : requêtes exécutées et leurs durées
 
 
 
-YARN : jobs MapReduce lancés par Hive
+YARN : jobs MapReduce lancés par Hive (exécution sur YARN, avant le passage en mode local)
 
 ![YARN : jobs MapReduce lancés par Hive](screenshots/04-yarn-jobs-hive.png)
 

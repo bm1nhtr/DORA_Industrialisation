@@ -1,4 +1,7 @@
 USE dora;
+-- Mode local : les calculs tournent dans un seul processus, sans réservation de tâches par YARN
+-- Adapté ici (un conteneur, petites données). Sur un vrai cluster, retirer cette ligne
+SET mapreduce.framework.name=local;
 -- Les chiffres de analyse.md qui ne sortent pas de 02_requetes.hql
 -- percentile est exact sur une colonne entière, chaque requête sur les événements prend quelques minutes
 
