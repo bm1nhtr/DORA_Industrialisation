@@ -55,6 +55,16 @@ Les trois fichiers de requêtes et la commande de comptage commencent par `SET m
 
 Avec YARN, une requête sur les 90 partitions durait environ 4 minutes et `02_requetes.hql` environ 20 minutes. Les tableaux obtenus en mode local sont les mêmes (seuls changent l'identifiant et la durée du dernier run Spark dans Q6). YARN reste installé et démarré. Sur un vrai cluster, retirer cette ligne pour répartir le calcul entre les machines.
 
+## Vérifier dans le navigateur
+
+Les nombres (900 000, 309, 90 et 90) s'affichent dans le terminal. Les pages suivantes montrent que Hive a tourné.
+
+| Port | Page |
+|---|---|
+| http://localhost:10002 | HiveServer2 : requêtes lancées et leur durée. Pas le tableau de résultats. |
+| http://localhost:8088 | YARN : jobs MapReduce de Hive, pendant la requête. La liste se vide au redémarrage du conteneur. |
+| http://localhost:9870 | NameNode : fichiers de `/user/hadoop/dora` que les tables lisent. |
+
 ## Arborescence
 
 ```text

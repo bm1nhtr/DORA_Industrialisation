@@ -4,6 +4,60 @@ HBase répond aux recherches ciblées par clé, celles pour lesquelles Hive lanc
 
 Elle fournit aussi `run_all.sh`, à la racine du dépôt, qui relance toute la chaîne.
 
+## Démarrage rapide
+
+Prérequis : Docker Desktop démarré, le conteneur `tp-hadoop`, et la partie 1 déjà exécutée (`/user/hadoop/dora/processed` existe). Les commandes sont pour PowerShell. `<dossier-du-depot>` est la racine de ce dépôt, celle qui contient `partie-3-hbase/`.
+
+```powershell
+cd "<dossier-du-depot>"
+docker start tp-hadoop
+docker exec tp-hadoop bash -lc "until nc -z localhost 16010 && nc -z localhost 16030; do hdfs dfsadmin -safemode leave >/dev/null 2>&1; sleep 2; done; echo HBASE_OPEN"
+```
+
+`docker start` démarre le conteneur s'il est arrêté. La commande suivante affiche `HBASE_OPEN` quand HBase répond. `16010` est la page du master, `16030` celle du RegionServer. Elle quitte aussi le safe mode, sinon l'export ne peut pas écrire dans HDFS.
+
+```powershell
+docker exec tp-hadoop bash -lc "rm -rf /tmp/dora/partie-3-hbase && mkdir -p /tmp/dora/partie-3-hbase"
+docker cp .\partie-3-hbase\. tp-hadoop:/tmp/dora/partie-3-hbase/
+docker exec tp-hadoop bash -lc "cd /tmp/dora && spark-submit --master yarn --deploy-mode client --num-executors 1 --executor-memory 512m --driver-memory 768m partie-3-hbase/hbase_export.py /user/hadoop/dora"
+```
+
+Le `rm` ne retire que la copie des scripts. Le job lit `processed/` et écrit les commandes `put` dans `processed/hbase_puts/`. Dans la sortie, chercher `DERNIER_JOUR 2026-02-28` et `PUTS 106013`.
+
+```powershell
+docker exec tp-hadoop bash -lc "cd /tmp/dora && hbase shell -n partie-3-hbase/01_create.hb"
+docker exec tp-hadoop bash -lc "hdfs dfs -cat /user/hadoop/dora/processed/hbase_puts/part-*.txt > /tmp/puts.hb; echo exit >> /tmp/puts.hb; hbase shell -n /tmp/puts.hb"
+```
+
+`01_create.hb` supprime puis recrée les 4 tables. Le chargement dure environ 89 s. Il ne modifie ni `raw`, ni les Parquet déjà écrits par la partie 1.
+
+```powershell
+docker exec tp-hadoop bash -lc @'
+cat > /tmp/count.hb << EOF
+count 'incidents'
+count 'app_status'
+count 'recent_events', CACHE => 5000
+count 'request_index', CACHE => 5000
+exit
+EOF
+hbase shell -n /tmp/count.hb
+'@
+docker exec tp-hadoop bash -lc "cd /tmp/dora && hbase shell -n partie-3-hbase/02_demo.hb"
+```
+
+Les comptes attendus sont 309, 12, 20 803 et 20 803. La démo affiche les cinq accès du tableau plus bas.
+
+## Vérifier dans le navigateur
+
+Les comptes et les `get` s'affichent dans le terminal. Une copie de la démo est dans `resultats/hbase-demo.txt`. Les pages suivantes montrent que HBase et le job d'export ont tourné. Elles n'affichent pas le contenu d'une ligne.
+
+| Port | Page |
+|---|---|
+| http://localhost:16010 | HBase Master : les 4 tables et leurs régions. |
+| http://localhost:16030 | RegionServer. |
+| http://localhost:8088 | YARN : job Spark `hbase_export`, pendant le calcul. La liste se vide au redémarrage du conteneur. |
+| http://localhost:18080 | Spark History Server : ce job après un redémarrage. |
+
 ## Fichiers
 
 | Fichier | Rôle |
@@ -67,8 +121,11 @@ Pour comparaison, la requête Hive la plus ciblée du projet (un seul jour) pren
 
 ## Relancer la chaîne : `run_all.sh`
 
-```bash
-bash run_all.sh [base_hdfs]
+Ce script ne sert pas à lancer seulement cette partie. Il rejoue HDFS, Spark, Hive puis HBase, dans le conteneur. Le dépôt doit déjà être dans `/tmp/dora` et le datalake dans `/tmp/datalake`.
+
+```powershell
+docker cp "<dossier-du-depot>\run_all.sh" tp-hadoop:/tmp/dora/run_all.sh
+docker exec tp-hadoop bash -lc "cd /tmp/dora && bash run_all.sh"
 ```
 
 Le script s'arrête à la première erreur et enchaîne :
