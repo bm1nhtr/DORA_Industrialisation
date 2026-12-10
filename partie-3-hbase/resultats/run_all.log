@@ -1,0 +1,17 @@
+== 1. HDFS : zones raw, reference (immuables), processed, audit
+== 2. Spark : qualité, enrichissement, indicateurs, Parquet, audit
+RUN_SUMMARY {"run_id": "2521c2183e00", "base": "/user/hadoop/dora", "input_files": 90, "rows_in": 900000, "rows_valid": 900000, "rows_rejected": 0, "rejected_by_reason": "{}", "warn_sla_flag_mismatch": 0, "warn_events_before_deploy": 428554, "info_error_without_code": 35647, "incidents": 309, "min_5xx": 5, "min_error_rate": 0.2, "duration_s": 179.6, "run_ts": "2026-11-11 21:35:03", "run_date": "2026-11-11"}
+== 3. Hive : tables externes (chemins adaptés à BASE)
+partitions Hive : 90
+dossiers HDFS   : 90
+== 4. HBase : tables, export des put depuis processed, chargement
+DERNIER_JOUR 2026-02-28
+PUTS 106013 RECENT_LIGNES 20803
+309 row(s)
+12 row(s)
+20803 row(s)
+20803 row(s)
+== Terminé. Démo : beeline -f hive/02_requetes.hql, hive/03_elagage.hql, hbase shell -n hbase/02_demo.hb
+FINI 343 s code=0
+
+[exited with code 0]

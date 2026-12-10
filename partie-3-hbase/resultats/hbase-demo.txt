@@ -1,0 +1,48 @@
+COLUMN  CELL
+ identity:app_id timestamp=2026-11-11T21:36:00.057, value=risk-engine
+ identity:hour timestamp=2026-11-11T21:36:01.171, value=7
+ identity:team_id timestamp=2026-11-11T21:36:00.678, value=team_risk
+ links:hdfs timestamp=2026-11-11T21:36:02.368, value=/user/hadoop/dora/processed/incident_candidates/event_date=2025-12-01
+ state:error_rate timestamp=2026-11-11T21:36:01.946, value=0.2
+ state:errors timestamp=2026-11-11T21:36:01.549, value=6
+1 row(s)
+Took 0.3539 seconds
+COLUMN  CELL
+ audit:source_day timestamp=2026-02-28T23:59:59, value=2026-02-28
+ state:error_rate timestamp=2026-02-28T23:59:59, value=0.081
+ state:p95_response_ms timestamp=2026-02-28T23:59:59, value=822
+ state:sla_breaches timestamp=2026-02-28T23:59:59, value=246
+1 row(s)
+Took 0.0098 seconds
+COLUMN  CELL
+ state:error_rate timestamp=2026-02-28T23:59:59, value=0.081
+ state:error_rate timestamp=2026-02-27T23:59:59, value=0.0716
+ state:error_rate timestamp=2026-02-26T23:59:59, value=0.0764
+1 row(s)
+Took 0.0060 seconds
+ROW  COLUMN+CELL
+ payment-api#8227677472999#c7bab7ff-52a6-4e54-9464-0c9c6a041c3b column=event:response_time_ms, timestamp=2026-11-11T21:36:42.833, value=277
+ payment-api#8227677472999#c7bab7ff-52a6-4e54-9464-0c9c6a041c3b column=event:severity, timestamp=2026-11-11T21:36:11.764, value=INFO
+ payment-api#8227677472999#c7bab7ff-52a6-4e54-9464-0c9c6a041c3b column=event:status_code, timestamp=2026-11-11T21:36:27.737, value=200
+ payment-api#8227677472999#c7bab7ff-52a6-4e54-9464-0c9c6a041c3b column=links:day, timestamp=2026-11-11T21:36:58.265, value=2026-02-28
+ payment-api#8227677742999#36a76046-a43c-4fb1-9a0e-030983700ef8 column=event:response_time_ms, timestamp=2026-11-11T21:36:42.696, value=424
+ payment-api#8227677742999#36a76046-a43c-4fb1-9a0e-030983700ef8 column=event:severity, timestamp=2026-11-11T21:36:11.610, value=INFO
+ payment-api#8227677742999#36a76046-a43c-4fb1-9a0e-030983700ef8 column=event:status_code, timestamp=2026-11-11T21:36:27.565, value=200
+ payment-api#8227677742999#36a76046-a43c-4fb1-9a0e-030983700ef8 column=links:day, timestamp=2026-11-11T21:36:58.111, value=2026-02-28
+ payment-api#8227678273999#ecef4aa3-a2cc-459f-8ee2-01257751afd8 column=event:response_time_ms, timestamp=2026-11-11T21:36:42.872, value=1295
+ payment-api#8227678273999#ecef4aa3-a2cc-459f-8ee2-01257751afd8 column=event:severity, timestamp=2026-11-11T21:36:11.804, value=ERROR
+ payment-api#8227678273999#ecef4aa3-a2cc-459f-8ee2-01257751afd8 column=event:status_code, timestamp=2026-11-11T21:36:27.776, value=502
+ payment-api#8227678273999#ecef4aa3-a2cc-459f-8ee2-01257751afd8 column=links:day, timestamp=2026-11-11T21:36:58.307, value=2026-02-28
+3 row(s)
+Took 0.0253 seconds
+COLUMN  CELL
+ links:recent_rowkey timestamp=2026-11-11T21:37:23.094, value=risk-engine#8228271410999#1ab96af9-2f14-49b2-897e-daaf48def6dd
+1 row(s)
+Took 0.0081 seconds
+COLUMN  CELL
+ event:response_time_ms timestamp=2026-11-11T21:36:48.116, value=275
+ event:severity timestamp=2026-11-11T21:36:17.182, value=INFO
+ event:status_code timestamp=2026-11-11T21:36:32.924, value=204
+ links:day timestamp=2026-11-11T21:37:03.861, value=2026-02-22
+1 row(s)
+Took 0.0052 seconds
