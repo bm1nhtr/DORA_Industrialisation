@@ -137,6 +137,19 @@ Le job ne modifie pas `raw`. Hive et HBase lisent ensuite `processed/` et `audit
 9. **Écriture** : `repartition("event_date")` puis `partitionBy("event_date")` en Parquet, ce qui donne un fichier par jour. `partitionOverwriteMode=dynamic` permet de réécrire un jour sans toucher aux autres.
 10. **Audit** : les rejets partent dans `audit/rejected_logs` avec leur raison et l'enregistrement d'origine en JSON. Le résumé (identifiant de run, comptes, avertissements, durée) s'ajoute à `audit/run_summary`.
 
+## Pourquoi ces indicateurs
+
+L'énoncé demande des « indicateurs opérationnels » sans en fixer la formule. Chaque indicateur répond à une requête que l'énoncé impose à Hive.
+
+| Indicateur | Raison du choix |
+|---|---|
+| `events` | volume d'événements par jour |
+| `errors`, `error_rate` | applications les plus en erreur. Le taux compare des applications de volumes différents, ce que le nombre seul ne permet pas |
+| `avg_response_ms` | vue générale du temps de réponse |
+| `p95_response_ms` | lenteurs que la moyenne cache : 5 % des requêtes sont plus lentes que cette valeur |
+| `sla_breaches` | dépassements de SLA |
+| `daily_team_metrics` | indicateurs par équipe, avec le budget |
+
 ## Schéma et rejets
 
 Les 30 colonnes du log sont d'abord lues en texte. Le tableau donne le type après conversion. Une valeur illisible devient `null`. Seules les règles de la dernière colonne rejettent la ligne.
