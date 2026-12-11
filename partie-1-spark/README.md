@@ -5,6 +5,8 @@ Charge le Data Lake dans HDFS puis traite les 900 000 événements avec Spark. P
 
 Fichiers : `partie-1-spark/dora_pipeline.py` (job principal), `make_damaged.py` (jeu abîmé pour tester les rejets), `resultats/`.
 
+Pour suivre le déroulé étape par étape, avec les captures d'écran de chaque page (NameNode, YARN, audit, jeu abîmé), lire [`code-of-conduct.md`](code-of-conduct.md).
+
 ## Arborescence du dépôt
 
 ```text
